@@ -77,7 +77,7 @@
 - [ ] Run the 8 ? 30 Grad-Sim pilot only after the upload/checkpoint cells finish; record outputs and inspect score alignment/memory/runtime. No full runs yet.
 
 ### Submission requirements
-The professor must receive `dist/date_lm_reproduction_starter.zip` (created with `python scripts/create_submission_zip.py`) and the submitted instructions in `docs/SUBMISSION_INSTRUCTIONS.md`. They do not need the private GitHub repository or Google Drive. In VS Code, upload this ZIP with the Colab extension's Explorer **Upload to Colab** action; in browser Colab, upload it to `/content`. Both notebooks record an archive/source digest when `.git` metadata is absent.
+The professor must receive `dist/date_lm_reproduction_starter_current.zip` (created with `python scripts/create_submission_zip.py`) and the submitted instructions in `docs/SUBMISSION_INSTRUCTIONS.md`. They do not need the private GitHub repository or Google Drive. In VS Code, upload this ZIP with the Colab extension's Explorer **Upload to Colab** action; in browser Colab, upload it to `/content`. Both notebooks record an archive/source digest when `.git` metadata is absent.
 
 ### Current verification status
 - Previous baseline: 14 tests passed before the interrupted ZIP transition.

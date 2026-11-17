@@ -51,7 +51,7 @@ From the project root:
 python scripts/create_submission_zip.py
 ```
 
-The script creates `dist/date_lm_reproduction_starter.zip`, prints its SHA-256, and refuses to overwrite an existing ZIP. It includes source, tests, configs, patch, notebooks and docs, and excludes `.git`, local environments, model caches, datasets, logs and attribution outputs. The ZIP contains a single top-level project folder and can be given to someone without private GitHub access.
+The script creates `dist/date_lm_reproduction_starter_current.zip`, prints its SHA-256, and refuses to overwrite an existing ZIP. It includes source, tests, configs, patch, notebooks and docs, and excludes `.git`, local environments, model caches, datasets, logs and attribution outputs. The ZIP contains a single top-level project folder and can be given to someone without private GitHub access.
 
 To submit a ZIP, include the clean archive (or provide the project folder separately). Do not include downloaded data, model files, credentials, logs, or generated scores.
 
@@ -68,8 +68,8 @@ A GitHub Actions clean-environment workflow installs the package in fresh Python
 
 The Colab VS Code extension attaches a remote Colab kernel; a Windows path such as `C:\Users\...` is not visible to that remote runtime. The installed extension (0.9.7 here) provides an explicit recursive **Upload to Colab** action for local files/folders, writing them under `/content/<name>`. This is a copy step, not automatic workspace synchronization. For this project, transfer one clean ZIP to avoid uploading `.git`, caches or experiment data:
 
-1. Build `dist/date_lm_reproduction_starter.zip` with the script above.
-2. In VS Code Explorer, right-click that ZIP and choose **Upload to Colab**. Select the active T4 server. The notebook expects `/content/date_lm_reproduction_starter.zip` by default. If you used another filename, edit `PROJECT_ZIP_PATH` in the first cell.
+1. Build `dist/date_lm_reproduction_starter_current.zip` with the script above.
+2. In VS Code Explorer, right-click that ZIP and choose **Upload to Colab**. Select the active T4 server. The notebook expects `/content/date_lm_reproduction_starter_current.zip` by default. If you used another filename, edit `PROJECT_ZIP_PATH` in the first cell.
 3. Open `colab/DATE_LM_Setup.ipynb`, select **Select Kernel ? Colab ? your T4 server**, and run cells in order. The first cell extracts and verifies the ZIP. This setup notebook downloads the public upstream repository at the exact pinned commit, applies the local patch in a separate worktree, verifies dependencies/data/model and runs only a tiny smoke test.
 4. Open `colab/DATE_LM_Reproduction.ipynb` using the same kernel and repeat the ZIP setup cell. It reuses a matching extraction. Set `SCALE_SUBSET="ToxicChat-Hom"`, `SCALE_METHOD="Grad_Sim"`, `SCALE_TRAIN_N=8`, and `RUN_SCALING_PILOT=True`; the pilot uses all 30 reference examples. Do not enable `RUN_FULL_EXPERIMENTS` yet.
 5. By default outputs go to temporary Colab storage at `/content/date_lm_outputs/<source-id>/`. For persistence across runtime resets, set `OUTPUT_MODE="drive"` in the first cell; this mounts Drive and writes to `MyDrive/DATE_LM_Reproduction/outputs/<source-id>/`. Drive is optional.

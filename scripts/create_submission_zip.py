@@ -15,7 +15,7 @@ DATA_DIRS = {"inputs", "results", "datasets"}
 
 def create_submission_zip(project_root: Path = ROOT, output_path: Path | None = None) -> tuple[Path, int, str]:
     project_root = project_root.resolve()
-    output_path = (output_path or (project_root / "dist" / f"{project_root.name}.zip")).resolve()
+    output_path = (output_path or (project_root / "dist" / f"{project_root.name}_current.zip")).resolve()
     output_path.parent.mkdir(parents=True, exist_ok=True)
     if output_path.exists():
         raise FileExistsError(f"Refusing to overwrite existing ZIP: {output_path}")
@@ -63,7 +63,7 @@ def create_submission_zip(project_root: Path = ROOT, output_path: Path | None = 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Create a clean, portable DATE-LM project ZIP for a Colab runtime.")
-    parser.add_argument("--output", type=Path, help="ZIP output path (default: dist/<project-folder>.zip)")
+    parser.add_argument("--output", type=Path, help="ZIP output path (default: dist/<project-folder>_current.zip)")
     args = parser.parse_args()
     path, file_count, digest = create_submission_zip(ROOT, args.output)
     print(f"Created {path} with {file_count} files; SHA-256 {digest}")

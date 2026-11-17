@@ -2,7 +2,7 @@
 
 ## What to submit
 
-Send the professor `dist/date_lm_reproduction_starter.zip` generated from the final committed project:
+Send the professor `dist/date_lm_reproduction_starter_current.zip` generated from the final committed project:
 
 ```powershell
 python scripts/create_submission_zip.py
@@ -14,7 +14,7 @@ The builder refuses to package a dirty Git checkout, embeds `project_source_mani
 
 1. Open the project in VS Code and create the ZIP with the command above.
 2. Connect a notebook to the Google Colab T4 runtime: open the notebook, choose **Select Kernel ? Colab**, then select/launch the T4 server. Google sign-in here is only for the Colab runtime.
-3. In VS Code Explorer, right-click `dist/date_lm_reproduction_starter.zip` and select **Upload to Colab**. Select the active server. The extension copies the file to `/content/date_lm_reproduction_starter.zip`; it does not synchronize the project automatically.
+3. In VS Code Explorer, right-click `dist/date_lm_reproduction_starter_current.zip` and select **Upload to Colab**. Select the active server. The extension copies the file to `/content/date_lm_reproduction_starter_current.zip`; it does not synchronize the project automatically.
 4. Open `colab/DATE_LM_Setup.ipynb`, choose the connected T4 kernel, and run from the first cell onward. That notebook extracts the project ZIP safely and prepares the pinned public DATE-LM checkout, compatibility worktree and dependencies. It verifies public datasets and the Pythia-1B ToxicChat adapter and runs only the tiny setup smoke test.
 5. Open `colab/DATE_LM_Reproduction.ipynb` and select the same T4 kernel. Run cells in order. The project ZIP is revalidated/reused. The immediate pilot is configured for 8 ToxicChat-Hom candidates ? all 30 references using Grad-Sim. Full attribution stays disabled.
 6. Default `OUTPUT_MODE="local"` writes to `/content/date_lm_outputs/<source-id>/`; this is temporary. To retain logs/results after the Colab runtime ends, set `OUTPUT_MODE="drive"` before the first cell. The notebook mounts Drive only in that mode. Download local outputs before the runtime ends if Drive is not used.

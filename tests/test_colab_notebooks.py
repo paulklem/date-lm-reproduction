@@ -24,6 +24,7 @@ def test_colab_notebooks_use_project_files_without_private_github_auth():
         assert "95c9a6db8edd4e450b3e9fe018413bbc4f50bb45" in code
         assert "DataAttributionEval/DATE-LM" in code
         assert "source_provenance" in code
+        assert "date_lm_reproduction_starter_current.zip" in code
         assert "dataset_info(repo_id=DATASET_ID)" in code
         assert all(cell.get("execution_count") is None and not cell.get("outputs")
                    for cell in json.loads(path.read_text(encoding="utf-8"))["cells"]
