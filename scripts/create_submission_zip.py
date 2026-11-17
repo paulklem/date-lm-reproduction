@@ -24,7 +24,7 @@ def create_submission_zip(project_root: Path = ROOT, output_path: Path | None = 
     if (project_root / ".git").exists():
         # Scope Git's safe.directory exception to this project for environments
         # where an enclosing school/workspace directory has different ownership.
-        git_command = ["git", "-c", f"safe.directory={project_root}", "-C", str(project_root)]
+        git_command = ["git", "-c", f"safe.directory={project_root.as_posix()}", "-C", str(project_root)]
         git_head = subprocess.run(git_command + ["rev-parse", "HEAD"],
                                   capture_output=True, text=True, check=False)
         if git_head.returncode == 0:
