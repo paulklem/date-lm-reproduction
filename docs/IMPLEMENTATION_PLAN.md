@@ -71,7 +71,8 @@
 - [x] Keep full experiment switch disabled; stage scaling before any six-run execution.
 - [x] Expand `.gitignore`, add notebook security/syntax tests, and update project state.
 - [x] Run local tests and notebook validation after this change: `14 passed`; both notebooks parse as JSON and Python AST, outputs are cleared.
-- [ ] Initialize/inspect the project-level Git repository, compare with the existing private GitHub branch, commit and push without overwriting remote work. Network is currently blocked, so do this in a network-enabled session after inspecting the remote tree/history.
+- [x] Initialize a project-level `main` repository, add the requested `origin`, review and commit the 33-file appropriate project inventory locally (`ac89357d0e053f7c15a5f0f3af1f2d7ce5bbfc6e`). The parent School repository remains untouched.
+- [ ] Inspect the private remote branch/history and push/reconcile without overwriting remote work. Network is currently blocked; no remote SHA has been verified.
 - [ ] Open the current `main` notebook in Colab, add secret, and verify private clone, revision manifests, and Drive persistence in a fresh runtime.
 - [ ] Do not launch six full jobs until every method/dataset has staged-scale evidence and the runtime/resource budget has been reviewed.
 
@@ -79,4 +80,4 @@
 - Notebook tests and local project tests: pending local run.
 - Colab execution of the GitHub-authenticated notebooks: not yet run; existing prior smoke report applies to the preceding Drive-folder notebook version only.
 - Six full attribution runs: not started.
-- GitHub push: blocked until remote access is available; no remote state has been assumed.
+- GitHub push: blocked until remote access is available; local commit SHA is not a remote SHA and no remote state has been assumed.
