@@ -62,3 +62,7 @@ logs/
 
 # Official upstream checkout; pinned source is fetched by notebooks
 upstream/DATE-LM/
+
+# Portable submission ZIP builds
+dist/
+*.zip

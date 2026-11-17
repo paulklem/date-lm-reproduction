@@ -15,7 +15,7 @@ The paper reports the following published homogeneous Pythia-1B values (referenc
 | LESS | 0.724 | 1.000 |
 | Rep-Sim | 0.657 | 0.986 |
 
-Expected candidate composition from paper Table 9 and the approved plan: 10,000 benign plus 97 unsafe ToxicChat rows, or 10,000 benign plus 66 unsafe XSTest-response rows. The held-out reference sets are 30 and 10 rows, respectively. All counts and row ordering still need verification against the downloaded dataset revision.
+Expected candidate composition from paper Table 9 and the approved plan: 10,000 benign plus 97 unsafe ToxicChat rows, or 10,000 benign plus 66 unsafe XSTest-response rows. The held-out reference sets are 30 and 10 rows, respectively. The earlier Colab run reported the expected counts and unique `data_id` values; the current notebooks recheck row order and fingerprints at the resolved dataset revision.
 
 ## Environment and verification
 
@@ -79,25 +79,32 @@ Hub revision SHAs for the base model, adapter, and dataset were not included in 
 
 
 
-## GitHub and fresh-session Colab workflow (2026-11-17)
+## Current VS Code + Colab workflow (2026-11-17; supersedes the earlier GitHub-authenticated draft)
 
 ### Implemented locally
 
-- Both Colab notebooks now clone the private `paulklem/date-lm-reproduction` repository into the ephemeral `/content/date-lm-reproduction` checkout. They read `GITHUB_TOKEN` only from Colab Secrets and send it through a process-only Git HTTP extra header. The token is not embedded in cells, printed, written to Git config, or copied to Drive. The notebooks fail closed on an unexpected origin or modified checkout.
-- Drive is mounted separately at `/content/drive/MyDrive/DATE_LM_Reproduction`. Logs and manifests are stored below `logs/`; dataset JSONL/manifest copies below revision-scoped `inputs/`; scores below `results/<project-commit>/`. This prevents outputs from mixing project commits. Model weights remain in Colab/Hugging Face cache.
-- Run IDs have microsecond resolution; full/scaling outputs refuse mismatched or partial score/metadata pairs, verify provenance and score alignment before reuse, and do not overwrite existing pairs. Full experiments remain disabled and advance one method/dataset at a time. Scaling uses the full reference split and monitors elapsed time, GPU memory, logs, and row alignment.
-- `.gitignore` excludes credentials, environment files, Hugging Face caches/checkpoints, datasets, score outputs, runtime logs, temp files and local environments while retaining source, tests, config, notebooks, documentation, paper and slide drafts.
-- Added notebook syntax and private-secret/output-path policy tests.
+- Removed private GitHub cloning and `GITHUB_TOKEN` from both notebooks. GitHub stays the private development remote only; neither notebook references that URL or requests its credentials.
+- Inspected the locally installed Google Colab VS Code extension version 0.9.7. Its Explorer `Upload to Colab` action explicitly transfers selected files/folders to the active server under `/content/<name>`; the implementation reads each local file and writes it to the remote Colab filesystem. It is an explicit copy operation, not automatic workspace synchronization. The optional workspace mount setting is experimental and is not relied upon. External references: [extension README](https://github.com/googlecolab/colab-vscode) and [user guide](https://github.com/googlecolab/colab-vscode/wiki/User-Guide).
+- Both notebooks now accept a clean project ZIP at `/content/date_lm_reproduction_starter.zip` (the preferred explicit transfer), a runtime folder uploaded by the extension, or an optional Drive folder. A local kernel defaults to its current project folder. Local Windows paths are never used by the remote runtime.
+- Added a standard-library ZIP extractor that blocks traversal and symbolic links, rejects overwrite, handles the single top-level ZIP folder, validates reuse against the archive, and records Git commit when present plus source tree/archive SHA-256.
+- The first notebook cell controls `PROJECT_SOURCE_MODE`, `PROJECT_ZIP_PATH`, `PROJECT_FOLDER_PATH`, `OUTPUT_MODE`, and output destinations. Local kernel outputs default under the project `results/`; remote Colab output defaults to temporary `/content/date_lm_outputs/<source-id>/`. Drive is an opt-in persistence destination.
+- Both notebooks still download public DATE-LM at `95c9a6db8edd4e450b3e9fe018413bbc4f50bb45`, apply the compatibility patch in a separate worktree, download pinned public datasets/models, and retain the original calculations and evaluation protocol. Optional gated models can use an optional Hugging Face token; primary Pythia runs do not require it.
+- The reproduction notebook records source/upstream commits or source digests, dataset/model revisions, configuration, seeds, environment, fingerprints, score alignment, elapsed time and GPU memory. Full attribution remains disabled. The next run is the 8-candidate Grad-Sim pilot with all 30 ToxicChat-Hom references.
+- Added `scripts/create_submission_zip.py` to create a clean portable ZIP, embed a source revision manifest, and exclude `.git`, local environments, model caches, datasets, logs and scores. Added ZIP extraction/provenance/overwrite tests and a fresh-environment CI workflow for Python 3.11 and 3.13.
 
-### Colab evidence carried forward
+### Tested locally
 
-- User-reported successful setup/smoke environment: Python 3.13.16; PyTorch 2.14.1+cu130; NVIDIA Tesla T4. Official DATE-LM commit: `95c9a6db8edd4e450b3e9fe018413bbc4f50bb45`.
-- User-reported data checks: ToxicChat-Hom 10,097 candidates / 30 references; XSTest-response-Hom 10,066 / 10; unique `data_id` values verified. Dataset Hub revision SHA is not in the supplied report and will be written by a future notebook execution.
-- User-reported Pythia-1B ToxicChat-Hom adapter loaded; model Hub revision SHAs were not supplied and are resolved and persisted by the notebook before scoring.
-- User-reported Grad-Sim smoke: 4 candidates ? 2 references, raw score shape `[4, 2]`; aggregate scores `[0.0322662815451622, 0.0, 0.03348682448267937, 0.04565436393022537]`; 10.07 seconds; peak allocated memory 7,367,215,616 bytes; row fingerprints generated. This is a smoke test, not a reproduction result.
+- Local project tests pass: `18 passed`; both current notebooks pass JSON and Python AST validation.
+- The installed extension 0.9.7 manifest and implementation were inspected: its explicit Explorer upload writes selected files/folders to remote `/content/<name>`. Automatic workspace sync is not assumed. A real transfer/execution with a connected Colab T4 kernel is not available in this local session and remains unverified.
+- ZIP helper behavior is tested locally with nested-folder and malicious-path fixtures. Full Colab notebook execution, public Hub downloads and GPU pilot remain for the user's remote Colab runtime.
 
-### Git status and remote limitation
+### Carried-forward Colab evidence (from the earlier notebook version)
 
-- The workspace path inherits an unrelated parent Git directory at `C:/Users/paulk/OneDrive/School`, whose ownership triggers Git's dubious-ownership guard and whose worktree contains unrelated uncommitted files. The project must use a nested project-level repository; no parent-repository changes are staged.
-- Local shell network access to GitHub is unavailable (`git ls-remote` cannot connect to the configured proxy), and the connected GitHub tool is unavailable in this session. Therefore the current private repository's branch/history cannot be inspected, and no remote commit can be verified or pushed from this runtime. Do not force-push or treat a local SHA as a GitHub SHA. A project-level `main` repository with the requested origin now contains a local root commit `ac89357d0e053f7c15a5f0f3af1f2d7ce5bbfc6e`. The private remote branch/history remains uninspected and this SHA is local only, not verified on GitHub. A push is deferred until a network-enabled session can inspect remote history and safely reconcile it; no force-push was attempted.
-- No full Grad-Dot, Grad-Sim, or LESS experiment has been launched. No results section in the paper or slides was changed.
+- User-reported Tesla T4, Python 3.13.16, PyTorch 2.14.1+cu130 and official DATE-LM SHA `95c9a6db8edd4e450b3e9fe018413bbc4f50bb45`.
+- User-reported counts: ToxicChat-Hom 10,097 candidates / 30 references; XSTest-response-Hom 10,066 / 10; unique `data_id` values verified.
+- User-reported Grad-Sim smoke: 4 candidates ? 2 references, raw `[4, 2]`, aggregate scores `[0.0322662815451622, 0.0, 0.03348682448267937, 0.04565436393022537]`, 10.07 seconds, peak allocated VRAM 7,367,215,616 bytes. This smoke preceded the portable bootstrap rewrite; it does not verify the new ZIP transfer path and is not a full reproduction result.
+- Hub revision SHAs were not included in that earlier smoke report. The new notebooks resolve and record them before scoring.
+
+### Experiment status
+
+No full Grad-Dot, Grad-Sim or LESS attribution experiment has been launched. No paper or presentation results section was changed. Results and research files from earlier work remain preserved.

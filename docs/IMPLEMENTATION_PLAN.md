@@ -64,20 +64,24 @@
 - Paper's homogeneous setup is benign UltraChat + unsafe data; heterogeneous adds safe-aligned distractors.
 
 
-## GitHub source and persistent Colab workflow (2026-11-17)
-- [x] Prepare both notebooks to authenticate a private GitHub clone through Colab Secret `GITHUB_TOKEN` without persisting or displaying the secret.
-- [x] Use an ephemeral source checkout and separate Drive persistence, scoped by project commit and dataset revision.
-- [x] Add rerun guards for partial/mismatched outputs, immutable score provenance, ordered row alignment, per-attempt memory/runtime logs, and commit-scoped output folders.
-- [x] Keep full experiment switch disabled; stage scaling before any six-run execution.
-- [x] Expand `.gitignore`, add notebook security/syntax tests, and update project state.
-- [x] Run local tests and notebook validation after this change: `14 passed`; both notebooks parse as JSON and Python AST, outputs are cleared.
-- [x] Initialize a project-level `main` repository, add the requested `origin`, review and commit the 33-file appropriate project inventory locally (`ac89357d0e053f7c15a5f0f3af1f2d7ce5bbfc6e`). The parent School repository remains untouched.
-- [ ] Inspect the private remote branch/history and push/reconcile without overwriting remote work. Network is currently blocked; no remote SHA has been verified.
-- [ ] Open the current `main` notebook in Colab, add secret, and verify private clone, revision manifests, and Drive persistence in a fresh runtime.
-- [ ] Do not launch six full jobs until every method/dataset has staged-scale evidence and the runtime/resource budget has been reviewed.
+## Current VS Code + Colab source transfer (2026-11-17)
+- [x] Remove private project cloning and GitHub-token authentication from both notebooks.
+- [x] Verify locally installed Colab VS Code extension 0.9.7 supports explicit Explorer upload to the remote `/content/<name>` filesystem; do not claim automatic local workspace sync.
+- [x] Add safe ZIP extraction, optional uploaded-folder/Drive source modes, configurable output roots, Git/source-tree/archive provenance, and a clean submission-ZIP builder.
+- [x] Preserve public pinned DATE-LM clone and the documented three-issue compatibility patch; retain public HF data/model revision checks and original attribution/evaluation semantics.
+- [x] Keep six full experiments disabled and configure the next pilot for eight ToxicChat-Hom candidates and the full 30-reference set.
+- [x] Add ZIP setup/overwrite safety tests, notebook policy/syntax checks, and a fresh-environment CI workflow on Python 3.11/3.13.
+- [x] Run local test suite and notebook static validation: `18 passed`; both notebook JSON documents and all code cells parse.
+- [ ] After committing, build a real project ZIP and verify its embedded source commit/digest locally.
+- [ ] Execute upload and notebook setup on the VS Code Colab T4 kernel. This cannot be verified in the local shell without a connected remote Colab runtime.
+- [ ] Run the 8 ? 30 Grad-Sim pilot only after the upload/checkpoint cells finish; record outputs and inspect score alignment/memory/runtime. No full runs yet.
 
-### Current acceptance status
-- Notebook tests and local project tests: pending local run.
-- Colab execution of the GitHub-authenticated notebooks: not yet run; existing prior smoke report applies to the preceding Drive-folder notebook version only.
-- Six full attribution runs: not started.
-- GitHub push: blocked until remote access is available; local commit SHA is not a remote SHA and no remote state has been assumed.
+### Submission requirements
+The professor must receive `dist/date_lm_reproduction_starter.zip` (created with `python scripts/create_submission_zip.py`) and the submitted instructions in `docs/SUBMISSION_INSTRUCTIONS.md`. They do not need the private GitHub repository or Google Drive. In VS Code, upload this ZIP with the Colab extension's Explorer **Upload to Colab** action; in browser Colab, upload it to `/content`. Both notebooks record an archive/source digest when `.git` metadata is absent.
+
+### Current verification status
+- Previous baseline: 14 tests passed before the interrupted ZIP transition.
+- Current local tests: pending final run.
+- ZIP upload into the remote extension server: documented from the installed extension implementation, not exercised in this shell session.
+- Colab/T4 execution of modified notebooks: not yet run.
+- Six full experiments: not started.
