@@ -88,6 +88,8 @@ def test_submission_zip_contains_project_and_omits_git_and_runtime_data(tmp_path
     assert count == len(names)
     assert len(digest) == 64
     assert "demo_project/project_source_manifest.json" in names
+    packed_manifest = json.loads(zipfile.ZipFile(archive_path).read("demo_project/project_source_manifest.json"))
+    assert packed_manifest["project_git_commit"] is None
 
     extracted = extract_project_zip(archive_path, tmp_path / "unzipped")
     provenance = source_provenance(extracted, archive_path)

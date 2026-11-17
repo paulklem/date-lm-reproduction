@@ -21,15 +21,18 @@ def create_submission_zip(project_root: Path = ROOT, output_path: Path | None = 
         raise FileExistsError(f"Refusing to overwrite existing ZIP: {output_path}")
     git_commit = None
     git_dirty = None
-    git_root = subprocess.run(["git", "-C", str(project_root), "rev-parse", "--show-toplevel"],
-                              capture_output=True, text=True, check=False)
-    if git_root.returncode == 0 and Path(git_root.stdout.strip()).resolve() == project_root:
-        git_commit = subprocess.run(["git", "-C", str(project_root), "rev-parse", "HEAD"],
-                                    capture_output=True, text=True, check=True).stdout.strip()
-        git_dirty = subprocess.run(["git", "-C", str(project_root), "status", "--porcelain"],
-                                   capture_output=True, text=True, check=True).stdout.strip()
-        if git_dirty:
-            raise RuntimeError("Commit or stash project changes before creating the reproducible ZIP.")
+    if (project_root / ".git").exists():
+        # Scope Git's safe.directory exception to this project for environments
+        # where an enclosing school/workspace directory has different ownership.
+        git_command = ["git", "-c", f"safe.directory={project_root}", "-C", str(project_root)]
+        git_head = subprocess.run(git_command + ["rev-parse", "HEAD"],
+                                  capture_output=True, text=True, check=False)
+        if git_head.returncode == 0:
+            git_commit = git_head.stdout.strip()
+            git_dirty = subprocess.run(git_command + ["status", "--porcelain"],
+                                       capture_output=True, text=True, check=True).stdout.strip()
+            if git_dirty:
+                raise RuntimeError("Commit or stash project changes before creating the reproducible ZIP.")
     sys.path.insert(0, str(project_root / "src"))
     from date_lm_project.project_setup import source_provenance
     tree_sha = source_provenance(project_root)["project_tree_sha256"]
