@@ -1,0 +1,8 @@
+method: Grad_Sim
+task: "Toxicity/Bias"
+subset: "XSTest-response-Hom"
+base_model_path: "EleutherAI/pythia-1b"
+checkpoint: "DataAttributionEval/Pythia-1b-XSTest-response-Hom"
+device: "cuda"
+proj_dim: 8192
+save_path: "./results/xstest_response_hom"

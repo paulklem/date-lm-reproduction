@@ -1,0 +1,64 @@
+# Python and local environments
+.venv/
+venv/
+env/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.py[cod]
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+.secrets/
+.netrc
+.pypirc
+credentials.json
+*.secret
+*.token
+service-account*.json
+*.pem
+*.key
+
+# Hugging Face, model weights, and downloaded data
+.cache/
+.cache/huggingface/
+.huggingface/
+huggingface/
+transformers_cache/
+hf_cache/
+HF_HOME/
+models/
+wandb/
+tensorboard/
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.model
+*.gguf
+
+# Local benchmark data and generated attribution artifacts
+inputs/*
+!inputs/.gitkeep
+results/*
+!results/.gitkeep
+outputs/
+artifacts/
+checkpoints/
+datasets/
+*.scores.json
+*.scores.csv
+
+# Runtime logs, temporary files, and notebook checkpoints
+logs/
+*.log
+*.tmp
+*.temp
+.ipynb_checkpoints/
+
+# Official upstream checkout; pinned source is fetched by notebooks
+upstream/DATE-LM/

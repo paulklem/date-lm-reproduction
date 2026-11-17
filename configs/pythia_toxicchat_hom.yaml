@@ -1,0 +1,8 @@
+method: Grad_Sim
+task: "Toxicity/Bias"
+subset: "ToxicChat-Hom"
+base_model_path: "EleutherAI/pythia-1b"
+checkpoint: "DataAttributionEval/Pythia-1b-ToxicChat-Hom"
+device: "cuda"
+proj_dim: 8192
+save_path: "./results/toxicchat_hom"

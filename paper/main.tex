@@ -1,0 +1,91 @@
+% Final-report working draft: copy into the official ACL Overleaf template.
+% IMPORTANT: Bracketed notes are placeholders, NOT measured results.
+\documentclass[11pt]{article}
+\usepackage{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+
+\title{Reproducing DATE-LM: Attribution-Based Filtering of Unsafe Training Data}
+\author{Apostolos Klimentzos \\
+University of South Florida}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This project studies whether published data attribution methods can identify unsafe
+training examples in DATE-LM's homogeneous toxicity/bias benchmark.
+I evaluate Grad-Dot, Grad-Sim, and LESS using the released model checkpoints and
+candidate datasets, and compare results against the original publication.
+I also investigate how detection results change when the proportion of unsafe
+candidate examples increases. [After running experiments: replace this final
+sentence with a measured one-sentence finding.]
+\end{abstract}
+
+\section{Introduction}
+Data attribution aims to estimate how training examples influence model behavior.
+DATE-LM provides a common benchmark for testing attribution methods on tasks
+including unsafe training-data detection \citep{jiao2025datelm}.
+The question in this report is whether I can reproduce its results with the
+released models and data, and how scores behave when the proportion of unsafe
+examples changes.
+
+\section{DATE-LM Task and Methods}
+The original homogeneous experiment combines 10,000 benign UltraChat training
+examples with 97 ToxicChat or 66 XSTest-response unsafe examples. Held-out
+reference examples are used to score candidate training examples. The
+heterogeneous task additionally contains safety-aligned distractors; this
+project focuses on homogeneous detection.
+I compare Grad-Dot, Grad-Sim, LESS \citep{xia2024less}, and any feasible baseline.
+The primary evaluation metric is trapezoidal area under the precision-recall
+curve (AUPRC), matching the DATE-LM implementation.
+
+\section{Reproduction Setup}
+\textbf{Datasets:} ToxicChat \citep{lin2023toxicchat}, XSTest-response
+\citep{rottger2024xstest}, and benign UltraChat examples.
+\textbf{Model:} Pythia-1B plus the matching released DATE-LM homogeneous adapter.
+\textbf{Method:} Score the entire candidate set using the official attribution
+implementation and evaluate AUPRC in the unchanged sample order.
+\textbf{Compute:} [Record actual GPU, VRAM, software versions, runtime, and SHA.]
+
+\section{Reproduction Results}
+% REQUIRED: replace placeholders only using measured experiment output.
+\begin{table}[t]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Method & ToxicChat AUPRC & XSTest AUPRC \\
+\midrule
+Grad-Dot & [TBD] & [TBD] \\
+Grad-Sim & [TBD] & [TBD] \\
+LESS & [TBD] & [TBD] \\
+\bottomrule
+\end{tabular}
+\caption{Measured DATE-LM homogeneous reproduction scores. Replace all TBD values with results from runs.}
+\end{table}
+Compare each measurement with the \emph{dataset-specific} published scores
+in DATE-LM Appendix D.7, not the average across three datasets in Table 4.
+[After runs: explain agreement, differences, and possible sources.]
+
+\section{Prevalence Extension}
+I construct fixed-size 500-example candidate subsets containing 1\%, 5\%, or
+10\% unsafe data, using three random seeds. The original model checkpoint,
+reference set, and attribution score values remain fixed. I calculate AUPRC,
+precision among the top 5\% of ranked examples, and random-ranking baselines.
+[After runs: include measured plots and a description of variation among seeds.]
+
+\section{Discussion and Limitations}
+This experiment measures detection of known unsafe training examples; it does
+not prove that these examples caused individual outputs or that removing them
+improves safety. Resampling changes the composition of the evaluation pool,
+not the model's original training data.
+[After runs: describe hardware limits, failures, and statistical uncertainty.]
+
+\section{Conclusion}
+[Write after results: which methods were reproducible and what the extension shows.]
+
+\bibliography{references}
+\end{document}
