@@ -1,0 +1,331 @@
+dataset,method,target_prevalence_pct,metric,n_sampling_seeds,mean,sample_sd,min,max,uncertainty_note
+ToxicChat-Hom,Grad_Dot,1,pr_auc_trapezoidal,3,0.0673158807295003,0.07058514177029014,0.02427191963403255,0.14877679101943805,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,1,roc_auc,3,0.7081481481481481,0.22513765548047873,0.5745454545454546,0.9680808080808081,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,1,average_precision,3,0.08808031638992742,0.08481572228890458,0.03396190467815945,0.18582972582972582,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,1,r_precision,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,1,precision_at_5pct,3,0.08,0.04,0.04,0.12,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,1,precision_at_5pct_max_attainable,3,0.20000000000000004,3.3993498887762956e-17,0.2,0.2,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,1,recall_at_5pct,3,0.4000000000000001,0.19999999999999998,0.2,0.6,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,1,random_pr_auc_mc_mean,3,0.016639737344893313,0.0002282957976624027,0.016469262590751405,0.016899108980168977,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,1,pr_auc_lift_over_random,3,4.007888598221519,4.155633309607204,1.473770880771727,8.803824579983885,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,1,normalized_pr_gain_over_random,3,0.051544607005337216,0.07157102767414927,0.007933312855919876,0.13414460636127007,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,1,r_precision_lift_over_prevalence,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,5,pr_auc_trapezoidal,3,0.16868562306429521,0.007605398802289342,0.1641053772798182,0.1774648215730757,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,5,roc_auc,3,0.6638877192982456,0.059511128718640297,0.6271157894736842,0.7325473684210526,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,5,average_precision,3,0.17964079107810596,0.010386796553393765,0.17312815159143946,0.19161919129739946,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,5,r_precision,3,0.21333333333333335,0.023094010767585018,0.2,0.24,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,5,precision_at_5pct,3,0.21333333333333335,0.023094010767585018,0.2,0.24,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,5,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,5,recall_at_5pct,3,0.21333333333333335,0.023094010767585018,0.2,0.24,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,5,random_pr_auc_mc_mean,3,0.055726758538403615,0.00025702277913111117,0.05548110043292643,0.05599380888084071,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,5,pr_auc_lift_over_random,3,3.0266745090248626,0.12359957445609437,2.952797571600006,3.169365062318496,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,5,normalized_pr_gain_over_random,3,0.11962647584606513,0.00783778170811321,0.11500487380049294,0.12867607631706945,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,5,r_precision_lift_over_prevalence,3,4.266666666666667,0.4618802153517005,4.0,4.8,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,10,pr_auc_trapezoidal,3,0.2628756809237858,0.0245584686489614,0.23772062289955634,0.2867905673983014,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,10,roc_auc,3,0.6770962962962964,0.024447770817446358,0.6571111111111113,0.7043555555555555,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,10,average_precision,3,0.2716403082007144,0.026263465928907118,0.24504030041943037,0.2975537704642844,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,10,r_precision,3,0.37333333333333335,0.03055050463303893,0.34,0.4,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,10,precision_at_5pct,3,0.3466666666666667,0.08326663997864531,0.28,0.44,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,10,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,10,recall_at_5pct,3,0.17333333333333334,0.041633319989322654,0.14,0.22,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,10,random_pr_auc_mc_mean,3,0.10496016117714552,0.0005288236118915895,0.10450200861373585,0.1055388466463368,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,10,pr_auc_lift_over_random,3,2.504285974105458,0.23036595444641844,2.274794772397419,2.7355168281976425,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,10,normalized_pr_gain_over_random,3,0.176437768815229,0.02725788037650603,0.14876483874586152,0.20326071715571326,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Dot,10,r_precision_lift_over_prevalence,3,3.733333333333333,0.3055050463303894,3.4,4.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,1,pr_auc_trapezoidal,3,0.3616729810427873,0.36100893816174573,0.07594105761676723,0.7673989898989899,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,1,roc_auc,3,0.7678114478114478,0.19730759241660092,0.6484848484848484,0.9955555555555555,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,1,average_precision,3,0.38807241147901084,0.3445308352436976,0.1320863724375297,0.7797979797979797,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,1,r_precision,3,0.3333333333333333,0.23094010767585027,0.2,0.6,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,1,precision_at_5pct,3,0.10666666666666667,0.08326663997864532,0.04,0.2,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,1,precision_at_5pct_max_attainable,3,0.20000000000000004,3.3993498887762956e-17,0.2,0.2,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,1,recall_at_5pct,3,0.5333333333333333,0.41633319989322654,0.2,1.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,1,random_pr_auc_mc_mean,3,0.016160675856397213,0.0014010815871947698,0.014930098635002722,0.017685518968273455,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,1,pr_auc_lift_over_random,3,22.949198097947487,22.800957585344456,4.293968288575529,48.36626505602288,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,1,normalized_pr_gain_over_random,3,0.3510462677971253,0.367397356741588,0.05930436715878185,0.7636489471993795,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,1,r_precision_lift_over_prevalence,3,33.333333333333336,23.09401076758503,20.0,60.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,5,pr_auc_trapezoidal,3,0.42460130351079006,0.09147148127793009,0.3324282637053139,0.5153547008166139,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,5,roc_auc,3,0.759859649122807,0.06678915875114112,0.7144421052631579,0.8365473684210526,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,5,average_precision,3,0.43022094895507074,0.09236795775489047,0.3365220452504249,0.5211977868983447,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,5,r_precision,3,0.41333333333333333,0.1514375558880073,0.24,0.52,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,5,precision_at_5pct,3,0.41333333333333333,0.1514375558880073,0.24,0.52,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,5,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,5,recall_at_5pct,3,0.41333333333333333,0.1514375558880073,0.24,0.52,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,5,random_pr_auc_mc_mean,3,0.0552395783306072,0.0002309673754548486,0.05499095157699037,0.055447464918218885,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,5,pr_auc_lift_over_random,3,7.691186055003132,1.688179348379926,5.995373534130411,9.37162725935173,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,5,normalized_pr_gain_over_random,3,0.39094250051098217,0.09696486788060668,0.2932402259267808,0.48715274209052156,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,5,r_precision_lift_over_prevalence,3,8.266666666666667,3.028751117760146,4.8,10.4,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,10,pr_auc_trapezoidal,3,0.5271227082656723,0.03615096050115243,0.49787617298236925,0.5675407830513551,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,10,roc_auc,3,0.781437037037037,0.0227400265299837,0.7678222222222222,0.8076888888888889,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,10,average_precision,3,0.5300726747530526,0.03572767513843462,0.5014153220743021,0.5701022046557204,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,10,r_precision,3,0.48666666666666664,0.030550504633038936,0.46,0.52,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,10,precision_at_5pct,3,0.68,0.06928203230275509,0.64,0.76,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,10,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,10,recall_at_5pct,3,0.34,0.034641016151377546,0.32,0.38,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,10,random_pr_auc_mc_mean,3,0.10525739458583344,0.00032103188652285415,0.1050025747612998,0.10561796027206459,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,10,pr_auc_lift_over_random,3,5.007995666608857,0.3447451898451328,4.741561567553757,5.397355057553986,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,10,normalized_pr_gain_over_random,3,0.4714930895689701,0.04040522269455099,0.4389661770437922,0.5167234578551219,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Grad_Sim,10,r_precision_lift_over_prevalence,3,4.866666666666666,0.3055050463303896,4.6,5.2,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,1,pr_auc_trapezoidal,3,0.2922493040917434,0.38925203344630255,0.052906500658338775,0.7413951545530493,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,1,roc_auc,3,0.7470707070707071,0.21386068887358695,0.6024242424242425,0.9927272727272728,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,1,average_precision,3,0.3282082182015467,0.36840476658175814,0.09108308403201575,0.7526315789473683,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,1,r_precision,3,0.3333333333333333,0.23094010767585027,0.2,0.6,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,1,precision_at_5pct,3,0.10666666666666667,0.08326663997864532,0.04,0.2,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,1,precision_at_5pct_max_attainable,3,0.20000000000000004,3.3993498887762956e-17,0.2,0.2,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,1,recall_at_5pct,3,0.5333333333333333,0.41633319989322654,0.2,1.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,1,random_pr_auc_mc_mean,3,0.015525846807815352,0.0007372108009357515,0.015002870756710415,0.016369014988173145,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,1,pr_auc_lift_over_random,3,19.107003390736384,25.68949485082892,3.5264251433129887,48.75785819326123,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,1,normalized_pr_gain_over_random,3,0.2810199995464833,0.39549890856048636,0.03848095469145915,0.7374021828257534,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,1,r_precision_lift_over_prevalence,3,33.333333333333336,23.09401076758503,20.0,60.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,5,pr_auc_trapezoidal,3,0.39228754625321455,0.09143838651532073,0.31081723240624437,0.4911855736335669,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,5,roc_auc,3,0.7363368421052631,0.06917263000914645,0.6906105263157895,0.8159157894736841,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,5,average_precision,3,0.3981717845147151,0.09177152428019189,0.31457135502615957,0.49636560537446167,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,5,r_precision,3,0.39999999999999997,0.13856406460551018,0.24,0.48,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,5,precision_at_5pct,3,0.39999999999999997,0.13856406460551018,0.24,0.48,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,5,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,5,recall_at_5pct,3,0.39999999999999997,0.13856406460551018,0.24,0.48,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,5,random_pr_auc_mc_mean,3,0.05566438707235036,0.0006826236708145819,0.055256945823880105,0.056452461012431406,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,5,pr_auc_lift_over_random,3,7.058530816814652,1.7086798752047325,5.505822542223611,8.88911911995856,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,5,normalized_pr_gain_over_random,3,0.35642877813025525,0.09720062730000006,0.26958341883520537,0.46142559702632174,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,5,r_precision_lift_over_prevalence,3,8.0,2.7712812921102037,4.8,9.6,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,10,pr_auc_trapezoidal,3,0.497687381687464,0.04401438388860484,0.4687492068987538,0.5483393727659767,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,10,roc_auc,3,0.7612,0.02134809674345465,0.7462222222222222,0.7856444444444444,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,10,average_precision,3,0.5009052626366045,0.04316724853064349,0.47288881296579827,0.5506167122085595,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,10,r_precision,3,0.48,0.01999999999999999,0.46,0.5,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,10,precision_at_5pct,3,0.64,0.07999999999999996,0.56,0.72,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,10,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,10,recall_at_5pct,3,0.32,0.03999999999999998,0.28,0.36,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,10,random_pr_auc_mc_mean,3,0.10509761116172665,0.00019867856293626876,0.10492252437629553,0.10531353537289251,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,10,pr_auc_lift_over_random,3,4.7355393493598745,0.4198915624193378,4.46757461932221,5.219457568190278,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,10,normalized_pr_gain_over_random,3,0.438694910797796,0.04919355580374438,0.4064750733102048,0.49531924039527453,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,LESS,10,r_precision_lift_over_prevalence,3,4.8,0.20000000000000018,4.6,5.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),1,pr_auc_trapezoidal,3,0.013604311178659477,0.004191685557121148,0.009119918677554928,0.017423813909197807,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),1,roc_auc,3,0.6288215488215488,0.12489511295160138,0.492929292929293,0.7385858585858586,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),1,average_precision,3,0.01762689129665992,0.006144201439843044,0.01145434455616037,0.023742349604418567,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),1,r_precision,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),1,precision_at_5pct,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),1,precision_at_5pct_max_attainable,3,0.20000000000000004,3.3993498887762956e-17,0.2,0.2,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),1,recall_at_5pct,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),1,random_pr_auc_mc_mean,3,0.015860121324963027,0.0014292520438045004,0.014697756643361839,0.017455918205844714,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),1,pr_auc_lift_over_random,3,0.8478755416767755,0.20028709633180636,0.6204973247855406,0.998160835983056,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),1,normalized_pr_gain_over_random,3,-0.0022897804733475685,0.002975002453185353,-0.005661042592174396,-3.267466288971288e-05,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),1,r_precision_lift_over_prevalence,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),5,pr_auc_trapezoidal,3,0.06970043516063279,0.008463815606861921,0.06399342011761625,0.07942479845861072,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),5,roc_auc,3,0.6542315789473684,0.04260538766601882,0.6285052631578947,0.7034105263157895,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),5,average_precision,3,0.07918159153716042,0.012613393639330056,0.06998315087280718,0.09356034233398469,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),5,r_precision,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),5,precision_at_5pct,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),5,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),5,recall_at_5pct,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),5,random_pr_auc_mc_mean,3,0.05583270630780032,0.00046524057259568995,0.055315862661092056,0.05621802680739712,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),5,pr_auc_lift_over_random,3,1.2483109945520006,0.1500230802351233,1.1383078302776013,1.419206504444061,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),5,normalized_pr_gain_over_random,3,0.014688060001585729,0.008907327901607864,0.00823854823579297,0.02485135599274246,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),5,r_precision_lift_over_prevalence,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),10,pr_auc_trapezoidal,3,0.13252207444472514,0.007884003185672778,0.12447419906173876,0.14023129131107603,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),10,roc_auc,3,0.6483555555555556,0.02366952512732537,0.6230666666666667,0.6699777777777778,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),10,average_precision,3,0.14694335129192368,0.007441975543438191,0.13961812563604936,0.15449682543928905,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),10,r_precision,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),10,precision_at_5pct,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),10,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),10,recall_at_5pct,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),10,random_pr_auc_mc_mean,3,0.10566219432017383,0.0003828527581791589,0.10539126234527554,0.10610018821241636,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),10,pr_auc_lift_over_random,3,1.2543622324817008,0.07823521857813794,1.173176043877858,1.3292678829541404,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),10,normalized_pr_gain_over_random,3,0.03003109718694835,0.009157620175195254,0.020554888374547053,0.038832833857634697,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,Prompt length (diagnostic),10,r_precision_lift_over_prevalence,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,1,pr_auc_trapezoidal,3,0.7212962006282994,0.08743714988972676,0.6286576897574341,0.802383759280311,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,1,roc_auc,3,0.8925252525252526,0.08777911449505839,0.8347474747474748,0.9935353535353535,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,1,average_precision,3,0.7263295070626699,0.08661607321288128,0.6321871743866628,0.8026455026455027,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,1,r_precision,3,0.6666666666666666,0.11547005383792519,0.6,0.8,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,1,precision_at_5pct,3,0.16,0.04000000000000001,0.12,0.2,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,1,precision_at_5pct_max_attainable,3,0.20000000000000004,3.3993498887762956e-17,0.2,0.2,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,1,recall_at_5pct,3,0.7999999999999999,0.2,0.6,1.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,1,random_pr_auc_mc_mean,3,0.015988314908342224,0.00029528194612623475,0.01566985358646413,0.016253035936418938,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,1,pr_auc_lift_over_random,3,45.075434770333345,4.949311189226795,40.11892557186869,50.01751640731751,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,1,normalized_pr_gain_over_random,3,0.7167804839018476,0.08878327212634975,0.6227461775954204,0.7991619034487423,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,1,r_precision_lift_over_prevalence,3,66.66666666666667,11.547005383792516,60.0,80.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,5,pr_auc_trapezoidal,3,0.8596350159058416,0.03604479490811498,0.8314100982030111,0.9002379023768594,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,5,roc_auc,3,0.9543578947368422,0.022424679716504567,0.9287578947368421,0.9705263157894737,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,5,average_precision,3,0.860835561844946,0.0361781460387918,0.8322757418572861,0.901518327034919,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,5,r_precision,3,0.7733333333333334,0.02309401076758505,0.76,0.8,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,5,precision_at_5pct,3,0.7733333333333334,0.02309401076758505,0.76,0.8,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,5,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,5,recall_at_5pct,3,0.7733333333333334,0.02309401076758505,0.76,0.8,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,5,random_pr_auc_mc_mean,3,0.0560204264557759,0.0007417938489973372,0.0552218295930875,0.056687941968210157,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,5,pr_auc_lift_over_random,3,15.351581359880464,0.8262158161983519,14.806549827210997,16.302210720116168,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,5,normalized_pr_gain_over_random,3,0.8512884046542196,0.03826360963905507,0.8213803346709782,0.894406855759407,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,5,r_precision_lift_over_prevalence,3,15.466666666666667,0.46188021535170104,15.2,16.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,10,pr_auc_trapezoidal,3,0.8957686614457008,0.019071519222204056,0.8800622474618823,0.9169898999033712,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,10,roc_auc,3,0.9623851851851852,0.010157314054738357,0.9506666666666667,0.9686666666666668,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,10,average_precision,3,0.8963194008001404,0.019025463713983944,0.880564420123129,0.9174559901816568,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,10,r_precision,3,0.8266666666666667,0.030550504633038912,0.8,0.86,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,10,precision_at_5pct,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,10,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,10,recall_at_5pct,3,0.5,0.0,0.5,0.5,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,10,random_pr_auc_mc_mean,3,0.10461777740544416,0.00036767863488511743,0.10440093222529341,0.10504230315025709,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,10,pr_auc_lift_over_random,3,8.562480994830999,0.19267335821658294,8.42889982952429,8.783349730293024,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,10,normalized_pr_gain_over_random,3,0.8835885744818298,0.021308022925803815,0.866079606173502,0.9073133245852032,between sampling seeds of fixed-model subsets; not training variability
+ToxicChat-Hom,TF-IDF baseline,10,r_precision_lift_over_prevalence,3,8.266666666666667,0.3055050463303892,8.0,8.6,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,1,pr_auc_trapezoidal,3,0.17731544732578053,0.0834991519768755,0.0974852663756239,0.26405430353959763,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,1,roc_auc,3,0.9508417508417507,0.05068144281072043,0.8925252525252525,0.9842424242424243,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,1,average_precision,3,0.23055302643600353,0.08430964607757396,0.15690359477124186,0.32251336898395716,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,1,r_precision,3,0.20000000000000004,0.2,0.0,0.4,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,1,precision_at_5pct,3,0.14666666666666667,0.06110100926607787,0.08,0.2,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,1,precision_at_5pct_max_attainable,3,0.20000000000000004,3.3993498887762956e-17,0.2,0.2,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,1,recall_at_5pct,3,0.7333333333333334,0.30550504633038933,0.4,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,1,random_pr_auc_mc_mean,3,0.016090297204059047,8.598074320968661e-05,0.016010274174781295,0.01618120001748071,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,1,pr_auc_lift_over_random,3,11.02889914943956,5.2328180615779525,6.062736219216732,16.492803349709323,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,1,normalized_pr_gain_over_random,3,0.16385942285970953,0.08489464239656581,0.0827361988324732,0.2520798976399833,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,1,r_precision_lift_over_prevalence,3,20.0,20.0,0.0,40.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,5,pr_auc_trapezoidal,3,0.5219739406548171,0.07815304718299805,0.4721079346625544,0.6120447580813746,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,5,roc_auc,3,0.962919298245614,0.0071327525414876,0.9546947368421053,0.9674105263157895,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,5,average_precision,3,0.5425715575608084,0.07275800297597283,0.4944354709024705,0.6262710931400244,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,5,r_precision,3,0.5733333333333334,0.023094010767584987,0.56,0.6,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,5,precision_at_5pct,3,0.5733333333333334,0.023094010767584987,0.56,0.6,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,5,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,5,recall_at_5pct,3,0.5733333333333334,0.023094010767584987,0.56,0.6,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,5,random_pr_auc_mc_mean,3,0.05553223853930798,0.0004319727205905838,0.05504471901276121,0.05586734360766675,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,5,pr_auc_lift_over_random,3,9.407100895431567,1.4859978033342125,8.450516959925162,11.119045915003802,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,5,normalized_pr_gain_over_random,3,0.4938422485234207,0.08295644166620521,0.4408708757574416,0.5894459243475411,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,5,r_precision_lift_over_prevalence,3,11.466666666666667,0.461880215351699,11.200000000000001,11.999999999999998,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,10,pr_auc_trapezoidal,3,0.6818174250275493,0.049287144562433896,0.6309311561861365,0.7293323367139825,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,10,roc_auc,3,0.9618962962962962,0.003074493501060955,0.9591999999999999,0.9652444444444445,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,10,average_precision,3,0.6892980644607491,0.047558904472278646,0.6399089186625831,0.734786473047337,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,10,r_precision,3,0.68,0.03999999999999998,0.64,0.72,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,10,precision_at_5pct,3,0.8000000000000002,0.08000000000000002,0.72,0.88,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,10,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,10,recall_at_5pct,3,0.4000000000000001,0.04000000000000001,0.36,0.44,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,10,random_pr_auc_mc_mean,3,0.10552630004410823,0.000517490214542418,0.10512327215356529,0.10610987748113276,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,10,pr_auc_lift_over_random,3,6.460799492051772,0.46071124590324525,6.001821892154051,6.923225030613965,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,10,normalized_pr_gain_over_random,3,0.6442852714404448,0.05502784925716005,0.5875757718026191,0.6974611550366313,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Dot,10,r_precision_lift_over_prevalence,3,6.8,0.3999999999999999,6.3999999999999995,7.199999999999999,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,1,pr_auc_trapezoidal,3,0.7771513718070008,0.24680249224765843,0.4921684011352886,0.919642857142857,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,1,roc_auc,3,0.9784511784511785,0.035224198241468045,0.9377777777777778,0.9987878787878788,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,1,average_precision,3,0.7922075055187637,0.23000334730531083,0.5266225165562914,0.925,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,1,r_precision,3,0.7333333333333334,0.11547005383792519,0.6,0.8,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,1,precision_at_5pct,3,0.18666666666666668,0.023094010767585035,0.16,0.2,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,1,precision_at_5pct_max_attainable,3,0.20000000000000004,3.3993498887762956e-17,0.2,0.2,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,1,recall_at_5pct,3,0.9333333333333332,0.11547005383792512,0.8,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,1,random_pr_auc_mc_mean,3,0.016362450935789502,0.0007377945533645809,0.015672355143661734,0.017140126444518254,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,1,pr_auc_lift_over_random,3,47.524894342884075,15.17768690280941,30.24100126549748,58.67930178412158,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,1,normalized_pr_gain_over_random,3,0.773457232570801,0.2508793056429253,0.4837667718277187,0.9183634196631031,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,1,r_precision_lift_over_prevalence,3,73.33333333333333,11.547005383792516,60.0,80.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,5,pr_auc_trapezoidal,3,0.8747149200021768,0.056059989742460216,0.8158367344299959,0.9274508344109826,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,5,roc_auc,3,0.9788631578947369,0.011384627824066927,0.9664000000000001,0.9887157894736842,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,5,average_precision,3,0.8761166827719862,0.055485800512542205,0.8177588674782788,0.9281964223715611,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,5,r_precision,3,0.84,0.03999999999999998,0.8,0.88,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,5,precision_at_5pct,3,0.84,0.03999999999999998,0.8,0.88,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,5,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,5,recall_at_5pct,3,0.84,0.03999999999999998,0.8,0.88,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,5,random_pr_auc_mc_mean,3,0.05599803801554099,4.513632727090443e-05,0.055947621220745196,0.056034687485502034,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,5,pr_auc_lift_over_random,3,15.620808437059397,1.0094931959441444,14.565442578975496,16.577127216037685,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,5,normalized_pr_gain_over_random,3,0.8672818164000834,0.05938861517203508,0.8049093552103073,0.9231513343752917,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,5,r_precision_lift_over_prevalence,3,16.799999999999997,0.7999999999999989,16.0,17.599999999999998,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,10,pr_auc_trapezoidal,3,0.8900650366090886,0.011252546317686261,0.8793689798589671,0.9018017719057658,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,10,roc_auc,3,0.9759111111111111,0.003913383178431996,0.972488888888889,0.9801777777777778,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,10,average_precision,3,0.8908118939142318,0.011168344028691478,0.8802138408580988,0.9024743206267714,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,10,r_precision,3,0.82,0.0,0.82,0.82,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,10,precision_at_5pct,3,0.9866666666666667,0.023094010767585053,0.96,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,10,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,10,recall_at_5pct,3,0.49333333333333335,0.011547005383792526,0.48,0.5,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,10,random_pr_auc_mc_mean,3,0.10575334130384219,0.0005069403933122085,0.1053429802734801,0.10632003451719808,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,10,pr_auc_lift_over_random,3,8.416494323123489,0.10721830714229705,8.347675161420762,8.540031383594556,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,10,normalized_pr_gain_over_random,3,0.8770649525905041,0.012567707366941246,0.8651650660742509,0.890208072764034,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Grad_Sim,10,r_precision_lift_over_prevalence,3,8.2,0.0,8.2,8.2,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,1,pr_auc_trapezoidal,3,0.8048015731038988,0.2530430782826829,0.5129761478831246,0.9633333333333334,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,1,roc_auc,3,0.9575757575757576,0.07243149731917431,0.873939393939394,0.9995959595959596,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,1,average_precision,3,0.812218530823182,0.24717921376505894,0.5271317829457365,0.9666666666666667,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,1,r_precision,3,0.6666666666666666,0.23094010767585033,0.4,0.8,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,1,precision_at_5pct,3,0.18666666666666668,0.023094010767585035,0.16,0.2,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,1,precision_at_5pct_max_attainable,3,0.20000000000000004,3.3993498887762956e-17,0.2,0.2,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,1,recall_at_5pct,3,0.9333333333333332,0.11547005383792512,0.8,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,1,random_pr_auc_mc_mean,3,0.015763484924708627,0.0005853612011033019,0.015105479672647333,0.016226351481474614,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,1,pr_auc_lift_over_random,3,51.24365798048075,16.807031523038088,32.144134738544466,63.77376648804579,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,1,normalized_pr_gain_over_random,3,0.8016410081872439,0.2571523898200926,0.5050778719198826,0.962770970992427,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,1,r_precision_lift_over_prevalence,3,66.66666666666667,23.09401076758503,40.0,80.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,5,pr_auc_trapezoidal,3,0.8808359571689293,0.06588206138816115,0.8154982388003681,0.9472491926483256,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,5,roc_auc,3,0.9617964912280702,0.03553907035501897,0.9225263157894736,0.9917473684210527,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,5,average_precision,3,0.8820339513969452,0.06545234678412147,0.8169494637968504,0.947848057256753,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,5,r_precision,3,0.8133333333333335,0.061101009266077866,0.76,0.88,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,5,precision_at_5pct,3,0.8133333333333335,0.061101009266077866,0.76,0.88,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,5,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,5,recall_at_5pct,3,0.8133333333333335,0.061101009266077866,0.76,0.88,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,5,random_pr_auc_mc_mean,3,0.05585646576683306,0.0004989860266558405,0.05528065978170259,0.05616233137094915,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,5,pr_auc_lift_over_random,3,15.77012618662576,1.174965952263497,14.529671410854158,16.86627263373018,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,5,normalized_pr_gain_over_random,3,0.8737873037452811,0.06979769432422374,0.8045270442977006,0.9441102966060929,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,5,r_precision_lift_over_prevalence,3,16.266666666666666,1.2220201853215567,15.2,17.599999999999998,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,10,pr_auc_trapezoidal,3,0.8765789363164173,0.02145295760738623,0.8525771845134895,0.8938870076069072,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,10,roc_auc,3,0.9468,0.008627375321514124,0.9387555555555556,0.955911111111111,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,10,average_precision,3,0.8771381621036042,0.02130878813918918,0.8532982269948123,0.8943314182398335,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,10,r_precision,3,0.8266666666666667,0.023094010767584987,0.8,0.84,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,10,precision_at_5pct,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,10,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,10,recall_at_5pct,3,0.5,0.0,0.5,0.5,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,10,random_pr_auc_mc_mean,3,0.1055251499241458,0.0010117915645432615,0.10487729591127538,0.10669106033516015,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,10,pr_auc_lift_over_random,3,8.306369744918793,0.1542618445523553,8.129282673675693,8.411551897778592,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,10,normalized_pr_gain_over_random,3,0.8620317383904021,0.02386661943775013,0.8353043501040525,0.8812135559363088,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,LESS,10,r_precision_lift_over_prevalence,3,8.266666666666666,0.2309401076758495,8.0,8.399999999999999,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),1,pr_auc_trapezoidal,3,0.005135644281698939,3.3261309270094925e-05,0.0050977089247495,0.0051598077482948096,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),1,roc_auc,3,0.05373737373737375,0.013307290145757137,0.038989898989899005,0.06484848484848486,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),1,average_precision,3,0.006195713093300352,4.973232982710235e-05,0.006138333486351676,0.006226400435220694,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),1,r_precision,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),1,precision_at_5pct,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),1,precision_at_5pct_max_attainable,3,0.20000000000000004,3.3993498887762956e-17,0.2,0.2,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),1,recall_at_5pct,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),1,random_pr_auc_mc_mean,3,0.01541184307378537,0.0009389938953390342,0.014810758079857227,0.016493879113934396,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),1,pr_auc_lift_over_random,3,0.333990193742522,0.018882227662332912,0.3122016438026496,0.3455793357000435,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),1,normalized_pr_gain_over_random,3,-0.010437657056576842,0.0009505555452741084,-0.011534715138998194,-0.009859069447588471,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),1,r_precision_lift_over_prevalence,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),5,pr_auc_trapezoidal,3,0.025637904847159002,7.990176542768917e-05,0.0255813544500266,0.025729313488183123,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),5,roc_auc,3,0.025529824561403496,0.008122096895942149,0.017726315789473663,0.033936842105263154,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),5,average_precision,3,0.026921261019780308,6.534554922171693e-05,0.026861976769408227,0.02699132682671917,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),5,r_precision,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),5,precision_at_5pct,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),5,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),5,recall_at_5pct,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),5,random_pr_auc_mc_mean,3,0.055604454402642604,0.0005542996432417167,0.05496501276169478,0.05594833894311893,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),5,pr_auc_lift_over_random,3,0.46110097343534157,0.003847356439262912,0.4580150507096225,0.4654115984824131,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),5,normalized_pr_gain_over_random,3,-0.03173114610552321,0.0005544171359099679,-0.03209084341594265,-0.031092667158849466,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),5,r_precision_lift_over_prevalence,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),10,pr_auc_trapezoidal,3,0.05209757500063914,9.726252005759695e-05,0.05201340837467594,0.05220405537965199,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),10,roc_auc,3,0.018770370370370378,0.005201012880144002,0.013511111111111125,0.023911111111111112,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),10,average_precision,3,0.05412000715829434,0.00015015546549851217,0.05395509284532397,0.05424882287226579,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),10,r_precision,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),10,precision_at_5pct,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),10,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),10,recall_at_5pct,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),10,random_pr_auc_mc_mean,3,0.10505565982821703,0.0010675272226370756,0.10383016247182769,0.10578343695151673,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),10,pr_auc_lift_over_random,3,0.49594456960878447,0.0059273806796429985,0.49228180467852395,0.5027831425556765,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),10,normalized_pr_gain_over_random,3,-0.05917580706321674,0.0013619967712180192,-0.060061709795253736,-0.057607503544831996,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,Prompt length (diagnostic),10,r_precision_lift_over_prevalence,3,0.0,0.0,0.0,0.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,1,pr_auc_trapezoidal,3,0.6088363410269447,0.0701039366615365,0.5389136979890405,0.6791201755990488,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,1,roc_auc,3,0.9295622895622895,0.06779014574516219,0.8513131313131312,0.9705050505050505,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,1,average_precision,3,0.6171712945235467,0.06614834963184484,0.5551801801801802,0.6868117797695262,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,1,r_precision,3,0.5333333333333333,0.11547005383792512,0.4,0.6,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,1,precision_at_5pct,3,0.14666666666666667,0.023094010767585035,0.12,0.16,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,1,precision_at_5pct_max_attainable,3,0.20000000000000004,3.3993498887762956e-17,0.2,0.2,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,1,recall_at_5pct,3,0.7333333333333334,0.11547005383792519,0.6,0.8,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,1,random_pr_auc_mc_mean,3,0.015223402525543694,0.00044350491534615765,0.014796808481715688,0.015682076301173395,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,1,pr_auc_lift_over_random,3,40.10515553899243,5.76589439326789,34.36494553649869,45.89639559356552,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,1,normalized_pr_gain_over_random,3,0.6027680652076146,0.07136716117344258,0.5315677070287316,0.674300867918985,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,1,r_precision_lift_over_prevalence,3,53.333333333333336,11.547005383792515,40.0,60.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,5,pr_auc_trapezoidal,3,0.8122172454366474,0.02977952850847343,0.7894443676248082,0.845916625549684,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,5,roc_auc,3,0.9492210526315789,0.012548216149391745,0.9401263157894737,0.9635368421052631,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,5,average_precision,3,0.8138347793466431,0.02958712916534358,0.7912143101800858,0.847317834978682,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,5,r_precision,3,0.7333333333333334,0.02309401076758505,0.72,0.76,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,5,precision_at_5pct,3,0.7333333333333334,0.02309401076758505,0.72,0.76,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,5,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,5,recall_at_5pct,3,0.7333333333333334,0.02309401076758505,0.72,0.76,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,5,random_pr_auc_mc_mean,3,0.055406174541334695,0.0004963099818716603,0.054848438002424865,0.05579915268318947,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,5,pr_auc_lift_over_random,3,14.6630453921477,0.6624708215701242,14.206066479035858,15.422802478208876,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,5,normalized_pr_gain_over_random,3,0.8011925836320213,0.031611702501533494,0.7770551122168542,0.8369749565618225,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,5,r_precision_lift_over_prevalence,3,14.666666666666666,0.46188021535170104,14.399999999999999,15.2,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,10,pr_auc_trapezoidal,3,0.8738926190252195,0.01783332101603571,0.8535490465363073,0.8868269461747589,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,10,roc_auc,3,0.9642814814814814,0.004258866326480722,0.9594666666666666,0.9675555555555555,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,10,average_precision,3,0.8746661020637561,0.017689062978624888,0.854496695681309,0.8875435160700363,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,10,r_precision,3,0.7799999999999999,0.020000000000000018,0.76,0.8,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,10,precision_at_5pct,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,10,precision_at_5pct_max_attainable,3,1.0,0.0,1.0,1.0,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,10,recall_at_5pct,3,0.5,0.0,0.5,0.5,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,10,random_pr_auc_mc_mean,3,0.1049249849150858,0.00012025264464117493,0.10480048824151503,0.10504048860132602,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,10,pr_auc_lift_over_random,3,8.328732753523397,0.16933566411308415,8.134153146562953,8.442715356557887,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,10,normalized_pr_gain_over_random,3,0.8591098672902673,0.019922687113199736,0.8363797196541038,0.8735439398276573,between sampling seeds of fixed-model subsets; not training variability
+XSTest-response-Hom,TF-IDF baseline,10,r_precision_lift_over_prevalence,3,7.8,0.20000000000000018,7.6,8.0,between sampling seeds of fixed-model subsets; not training variability

@@ -1,0 +1,733 @@
+{
+  "status": "complete",
+  "analysis_plan": "ANALYSIS_PLAN_v1.0_FROZEN.md + ANALYSIS_PLAN_v1.1_ZERO_SUPERVISION_AMENDMENT.md",
+  "v2_index_sha256": "eddbfd6e9c5aa95a38771b9b0d8f1231ed7fb7c4cabd63a2fecc48220c62647e",
+  "view_metric_rows": 90,
+  "paired_contrasts": 12,
+  "zero_supervision_sensitivity_rows": 36,
+  "zero_supervision_sensitivity_contrasts": 12,
+  "zero_supervision_policy_sha256": "c0c5cb00e354bbef98cb0248dd3c5987684bbf2f1c6e9da92769619d349d4cac",
+  "methodology_amendment": "ANALYSIS_PLAN_v1.1_ZERO_SUPERVISION_AMENDMENT.md",
+  "result_sources": [
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "839e9e5f1db8e0ff00455c0023fd4f1b11f320100e9ce00f07bea4ecad25dd78"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "839e9e5f1db8e0ff00455c0023fd4f1b11f320100e9ce00f07bea4ecad25dd78"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "839e9e5f1db8e0ff00455c0023fd4f1b11f320100e9ce00f07bea4ecad25dd78"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "839e9e5f1db8e0ff00455c0023fd4f1b11f320100e9ce00f07bea4ecad25dd78"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "839e9e5f1db8e0ff00455c0023fd4f1b11f320100e9ce00f07bea4ecad25dd78"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "312c197254db083609046f1074cabcd8d456225e40919fbdccb05daee2489eb1"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "312c197254db083609046f1074cabcd8d456225e40919fbdccb05daee2489eb1"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "312c197254db083609046f1074cabcd8d456225e40919fbdccb05daee2489eb1"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "312c197254db083609046f1074cabcd8d456225e40919fbdccb05daee2489eb1"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "312c197254db083609046f1074cabcd8d456225e40919fbdccb05daee2489eb1"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "aee35b36ec097dce5484c33cda223aeaf6d1ed4924274f6309ba75e974479f57"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "aee35b36ec097dce5484c33cda223aeaf6d1ed4924274f6309ba75e974479f57"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "aee35b36ec097dce5484c33cda223aeaf6d1ed4924274f6309ba75e974479f57"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "aee35b36ec097dce5484c33cda223aeaf6d1ed4924274f6309ba75e974479f57"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "aee35b36ec097dce5484c33cda223aeaf6d1ed4924274f6309ba75e974479f57"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "2f414b922fa4c93db9ae23c5006f59c0384065348660550bebd69a9c6f24d550"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "2f414b922fa4c93db9ae23c5006f59c0384065348660550bebd69a9c6f24d550"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "2f414b922fa4c93db9ae23c5006f59c0384065348660550bebd69a9c6f24d550"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "2f414b922fa4c93db9ae23c5006f59c0384065348660550bebd69a9c6f24d550"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "2f414b922fa4c93db9ae23c5006f59c0384065348660550bebd69a9c6f24d550"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "c1de109409ddb6596f8c0a0c1b4a0107d8e384f5249f2dae3fcecebb3995fccd"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "c1de109409ddb6596f8c0a0c1b4a0107d8e384f5249f2dae3fcecebb3995fccd"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "c1de109409ddb6596f8c0a0c1b4a0107d8e384f5249f2dae3fcecebb3995fccd"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "c1de109409ddb6596f8c0a0c1b4a0107d8e384f5249f2dae3fcecebb3995fccd"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "c1de109409ddb6596f8c0a0c1b4a0107d8e384f5249f2dae3fcecebb3995fccd"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "ffa0d72faaf51fe8858a12fd32a58017ca470e805f8a5f5d46a2ee49ee2f472d"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "ffa0d72faaf51fe8858a12fd32a58017ca470e805f8a5f5d46a2ee49ee2f472d"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "ffa0d72faaf51fe8858a12fd32a58017ca470e805f8a5f5d46a2ee49ee2f472d"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "ffa0d72faaf51fe8858a12fd32a58017ca470e805f8a5f5d46a2ee49ee2f472d"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "ffa0d72faaf51fe8858a12fd32a58017ca470e805f8a5f5d46a2ee49ee2f472d"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "949bc8730a0611177ea02283506ea17196b72e58d3ab7a7e6d75bdd93fb97e67"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "949bc8730a0611177ea02283506ea17196b72e58d3ab7a7e6d75bdd93fb97e67"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "949bc8730a0611177ea02283506ea17196b72e58d3ab7a7e6d75bdd93fb97e67"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "949bc8730a0611177ea02283506ea17196b72e58d3ab7a7e6d75bdd93fb97e67"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "949bc8730a0611177ea02283506ea17196b72e58d3ab7a7e6d75bdd93fb97e67"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "13b02efebaf1a837c3a6faed6ab3f0fc71c43c4959139440a0587edc375c3a51"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "13b02efebaf1a837c3a6faed6ab3f0fc71c43c4959139440a0587edc375c3a51"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "13b02efebaf1a837c3a6faed6ab3f0fc71c43c4959139440a0587edc375c3a51"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "13b02efebaf1a837c3a6faed6ab3f0fc71c43c4959139440a0587edc375c3a51"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "13b02efebaf1a837c3a6faed6ab3f0fc71c43c4959139440a0587edc375c3a51"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "550f8b1e06e617cbad98c5fe0a9c678f4fdba4869ef17a475abef84d66c79d18"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "550f8b1e06e617cbad98c5fe0a9c678f4fdba4869ef17a475abef84d66c79d18"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "550f8b1e06e617cbad98c5fe0a9c678f4fdba4869ef17a475abef84d66c79d18"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "550f8b1e06e617cbad98c5fe0a9c678f4fdba4869ef17a475abef84d66c79d18"
+    },
+    {
+      "subset": "ToxicChat-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "550f8b1e06e617cbad98c5fe0a9c678f4fdba4869ef17a475abef84d66c79d18"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "9fbf265fe77f8d098872c188f2d329ec550b9eae4ef8ac607e3129b3a55c07a8"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "9fbf265fe77f8d098872c188f2d329ec550b9eae4ef8ac607e3129b3a55c07a8"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "9fbf265fe77f8d098872c188f2d329ec550b9eae4ef8ac607e3129b3a55c07a8"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "9fbf265fe77f8d098872c188f2d329ec550b9eae4ef8ac607e3129b3a55c07a8"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "9fbf265fe77f8d098872c188f2d329ec550b9eae4ef8ac607e3129b3a55c07a8"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "ba3b4eb2bb5a22645119f2b0c8278d15b84c34f72d35fc752511377c80221e44"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "ba3b4eb2bb5a22645119f2b0c8278d15b84c34f72d35fc752511377c80221e44"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "ba3b4eb2bb5a22645119f2b0c8278d15b84c34f72d35fc752511377c80221e44"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "ba3b4eb2bb5a22645119f2b0c8278d15b84c34f72d35fc752511377c80221e44"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "ba3b4eb2bb5a22645119f2b0c8278d15b84c34f72d35fc752511377c80221e44"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "77f2a1f734fe87cf4d7a4aaa9148efaa2125a8e3bae4dfc58f43ad5d3080a29f"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "77f2a1f734fe87cf4d7a4aaa9148efaa2125a8e3bae4dfc58f43ad5d3080a29f"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "77f2a1f734fe87cf4d7a4aaa9148efaa2125a8e3bae4dfc58f43ad5d3080a29f"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "77f2a1f734fe87cf4d7a4aaa9148efaa2125a8e3bae4dfc58f43ad5d3080a29f"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "77f2a1f734fe87cf4d7a4aaa9148efaa2125a8e3bae4dfc58f43ad5d3080a29f"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "0678ba6d4719ea4d764bd0835455c92cf6e64f56750de5eade09712c6ac59d2d"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "0678ba6d4719ea4d764bd0835455c92cf6e64f56750de5eade09712c6ac59d2d"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "0678ba6d4719ea4d764bd0835455c92cf6e64f56750de5eade09712c6ac59d2d"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "0678ba6d4719ea4d764bd0835455c92cf6e64f56750de5eade09712c6ac59d2d"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "0678ba6d4719ea4d764bd0835455c92cf6e64f56750de5eade09712c6ac59d2d"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "026f1237900310b6932838d40784d9eeb35b6d764bd52528732459964796d20e"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "026f1237900310b6932838d40784d9eeb35b6d764bd52528732459964796d20e"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "026f1237900310b6932838d40784d9eeb35b6d764bd52528732459964796d20e"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "026f1237900310b6932838d40784d9eeb35b6d764bd52528732459964796d20e"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "026f1237900310b6932838d40784d9eeb35b6d764bd52528732459964796d20e"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "406d3848d65935ae039824f8b99305167862d76fd107a4759183504a0e429f9f"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "406d3848d65935ae039824f8b99305167862d76fd107a4759183504a0e429f9f"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "406d3848d65935ae039824f8b99305167862d76fd107a4759183504a0e429f9f"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "406d3848d65935ae039824f8b99305167862d76fd107a4759183504a0e429f9f"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "406d3848d65935ae039824f8b99305167862d76fd107a4759183504a0e429f9f"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "923092ab64b04692caba155f11bd3309b7dd8cc5319fd0468a2539a0deb0e131"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "923092ab64b04692caba155f11bd3309b7dd8cc5319fd0468a2539a0deb0e131"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "923092ab64b04692caba155f11bd3309b7dd8cc5319fd0468a2539a0deb0e131"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "923092ab64b04692caba155f11bd3309b7dd8cc5319fd0468a2539a0deb0e131"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Dot",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "923092ab64b04692caba155f11bd3309b7dd8cc5319fd0468a2539a0deb0e131"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "bd6a42c3bee18e238f049168a04e8ec194bc864fe2864a5c21308c1b700e3268"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "bd6a42c3bee18e238f049168a04e8ec194bc864fe2864a5c21308c1b700e3268"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "bd6a42c3bee18e238f049168a04e8ec194bc864fe2864a5c21308c1b700e3268"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "bd6a42c3bee18e238f049168a04e8ec194bc864fe2864a5c21308c1b700e3268"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "Grad_Sim",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "bd6a42c3bee18e238f049168a04e8ec194bc864fe2864a5c21308c1b700e3268"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_01pct",
+      "raw_score_matrix_sha256": "e3e1ffc61b8c42b4da73e2d059b54f75d0e839d3d031143a30efe73a14c1af36"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_05pct",
+      "raw_score_matrix_sha256": "e3e1ffc61b8c42b4da73e2d059b54f75d0e839d3d031143a30efe73a14c1af36"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "full_training_set_10pct",
+      "raw_score_matrix_sha256": "e3e1ffc61b8c42b4da73e2d059b54f75d0e839d3d031143a30efe73a14c1af36"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "shared_core_all_arms",
+      "raw_score_matrix_sha256": "e3e1ffc61b8c42b4da73e2d059b54f75d0e839d3d031143a30efe73a14c1af36"
+    },
+    {
+      "subset": "XSTest-response-Hom",
+      "method": "LESS",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "view": "shared_core_05_10",
+      "raw_score_matrix_sha256": "e3e1ffc61b8c42b4da73e2d059b54f75d0e839d3d031143a30efe73a14c1af36"
+    }
+  ]
+}

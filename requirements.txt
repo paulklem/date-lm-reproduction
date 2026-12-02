@@ -1,0 +1,9 @@
+# CPU environment for the quick verification, the test suite, the extension analysis and the figures.
+# 1. PyTorch first, CPU build (the official DATE-LM evaluator imports torch; no GPU is used):
+#      python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+# 2. Then, from the repository root:
+#      python -m pip install -r requirements.txt
+# GPU notebooks (Kaggle) install requirements-gpu.txt themselves.
+-e .[datasets,analysis,dev]
+omegaconf>=2.3     # imported by the official DATE-LM evaluator
+safetensors>=0.4   # reads adapter weights when backups are verified

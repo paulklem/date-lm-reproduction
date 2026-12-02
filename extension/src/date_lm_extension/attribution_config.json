@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "experiment": "unsafe_prevalence_finetuning_attribution",
+  "dataset_repo": "DataAttributionEval/Toxicity-Bias-Filtering",
+  "dataset_revision": "ad96bd4dca687d8e1d9b6fd4b9eb8dcdddb0361d",
+  "dataset_subset": "parameterized: ToxicChat-Hom or XSTest-response-Hom",
+  "candidate_split": "complete scoring_candidates.json list for matching dataset/seed: 566 ToxicChat or 561 XSTest rows; each adapter's 500 training candidates are an indexed evaluation view",
+  "reference_split": "complete ordered ref split: 30 ToxicChat-Hom or 10 XSTest-response-Hom rows",
+  "upstream_commit": "95c9a6db8edd4e450b3e9fe018413bbc4f50bb45",
+  "methods": [
+    "Grad_Dot",
+    "Grad_Sim",
+    "LESS"
+  ],
+  "method_specific_configuration": "Use the pinned upstream YAML configuration for the selected method; parameterize the released dataset-specific adapter configuration and full reference loader, and override the fine-tuned adapter path and output directory. Preserve upstream scoring math.",
+  "sequence_length": 1024,
+  "batch_size": 1,
+  "reference_aggregation": "torch.mean(raw_scores, dim=1)",
+  "chunk_size": 128,
+  "candidate_order": "original source dataset row order as recorded in the manifest",
+  "scores_expected": "raw matrix [566, 30] / scores [566] for ToxicChat or [561, 10] / scores [561] for XSTest; persist indexes for full 500-example training views, the 455-candidate shared core, and 475-candidate 5%-10% core",
+  "evaluation_views": [
+    "full_training_set_01pct",
+    "full_training_set_05pct",
+    "full_training_set_10pct",
+    "shared_core_all_arms",
+    "shared_core_05_10",
+    "never_trained_unsafe"
+  ],
+  "full_attribution_enabled_by_default": false,
+  "expected_candidate_counts": {
+    "ToxicChat-Hom": 566,
+    "XSTest-response-Hom": 561
+  },
+  "reference_counts": {
+    "ToxicChat-Hom": 30,
+    "XSTest-response-Hom": 10
+  },
+  "shared_core_sizes": {
+    "all_three_arms": 455,
+    "five_and_ten_percent": 475
+  },
+  "planned_primary_adapters": 6,
+  "planned_methods_per_adapter": [
+    "Grad_Dot",
+    "Grad_Sim",
+    "LESS"
+  ],
+  "planned_attribution_runs": 18
+}

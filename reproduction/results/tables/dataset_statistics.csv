@@ -1,0 +1,3 @@
+dataset,total_candidates,unsafe_candidates,benign_candidates,unsafe_prevalence,reference_count,reference_label,top_5pct_k,identical_candidates_labels_refs_across_methods
+ToxicChat-Hom,10097,97,10000,0.009606813905120333,30,Unsafe (all held-out references),505,True
+XSTest-response-Hom,10066,66,10000,0.0065567256109676135,10,Unsafe (all held-out references),504,True

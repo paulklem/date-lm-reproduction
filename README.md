@@ -1,120 +1,112 @@
-# DATE-LM Reproduction Project
+# DATE-LM: reproduction and an unsafe-prevalence extension
 
-This project prepares a reproducible study of homogeneous toxicity filtering from Jiao et al., DATE-LM (NeurIPS 2025), plus the approved harmful-prevalence extension. The project is modular Python, configuration, patch, documentation, tests, and two notebooks. Full attribution results have **not** been generated.
+CAI5307 Natural Language Processing, University of South Florida — final project.
 
-GitHub is used for the project team?s private development/version control only. The notebooks do not clone or authenticate to that repository. A professor can run a submitted ZIP without access to our private GitHub or Google Drive.
+**DATE-LM** (Jiao et al., NeurIPS 2025) is a benchmark for *data attribution*: given a language model
+that behaves unsafely, find the training examples responsible. This project
 
-## Study and protocol
+1. **reproduces** DATE-LM's toxicity/bias-filtering results with the authors' released Pythia-1B
+   adapters, the pinned DATE-LM code and DATE-LM's own evaluator; and
+2. **extends** it: we fine-tune our own adapters on training sets that contain 1 %, 5 % or 10 % unsafe
+   examples and ask whether gradient-based attribution (Grad-Dot, Grad-Sim, LESS) finds the unsafe
+   examples better or worse as their share grows.
 
-- Data: `ToxicChat-Hom` and `XSTest-response-Hom` from `DataAttributionEval/Toxicity-Bias-Filtering`.
-- Models: `EleutherAI/pythia-1b` plus the corresponding released DATE-LM adapters.
-- Main methods: Grad-Dot, Grad-Sim, LESS. Full queue is one dataset/method at a time and is disabled by default.
-- Reference sets: preserve all 30 ToxicChat-Hom references and all 10 XSTest-response-Hom references. The immediate pilot uses eight sampled candidates and **all 30 ToxicChat references**.
-- Original evaluation: preserve DATE-LM's trapezoidal PR-AUC and top-5% precision. The extension also reports ROC-AUC and prevalence-adjusted/random-baseline comparisons.
-- Original attribution calculations, sequence length, precision, reference count and gradient aggregation are not changed by the compatibility patch or scaling path.
+| Part | Status |
+|---|---|
+| Reproduction, 2 datasets × 3 methods | Complete |
+| Extension, training seed 5307 (6 adapters × 3 methods) | Complete |
+| Extension, training seeds 5308 and 5309 | **Pending** (being run on Kaggle) |
+| Multi-seed analysis and final slide | **Pending** until both seeds finish |
 
-Expected downloaded split sizes: ToxicChat-Hom has 10,097 candidates and 30 references; XSTest-response-Hom has 10,066 candidates and 10 references. The notebooks verify counts, labels, order, IDs/fingerprints and score alignment before use.
+Findings: [`docs/RESULTS.md`](docs/RESULTS.md).
 
-## Contents
+## Repository layout
 
-- `src/date_lm_project/`: evaluation, metrics, provenance and safe ZIP setup helpers.
-- `configs/`: original DATE-LM application configurations.
-- `patches/date_lm_cli_compatibility.patch`: three CLI/output compatibility fixes, without changing attribution mathematics.
-- `colab/DATE_LM_Setup.ipynb`: environment, upstream patch, data, model and tiny Grad-Sim smoke verification.
-- `colab/DATE_LM_Reproduction.ipynb`: staged scaling and resumable, gated reproduction workflow.
-- `scripts/create_submission_zip.py`: creates a small clean ZIP without Git internals or generated outputs.
-- `docs/SUBMISSION_INSTRUCTIONS.md`: professor-facing transfer and run steps.
-
-## Requirements and hardware
-
-For local CPU evaluation and tests: Python 3.10 or newer. Install the project and development tests in a virtual environment:
-
-```powershell
-# Windows PowerShell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
-python -m pytest -q
+```
+DATE-LM-Final-Project/
+├── README.md               this page
+├── REPRODUCIBILITY.md      how to verify and how to re-run everything
+├── requirements.txt        CPU environment (quick check, tests, analysis)
+├── requirements-gpu.txt    pinned GPU stack, installed by the Kaggle notebooks
+├── docs/
+│   ├── METHODOLOGY.md      research design, assumptions, use of the DATE-LM code
+│   ├── RESULTS.md          reproduction and extension findings
+│   └── ARTIFACTS.md        data, adapters, score files, downloads and hashes
+├── reproduction/           part 1 — reproducing the paper
+│   ├── notebooks/reproduction.ipynb
+│   ├── src/date_lm_project/   scoring, chunking, metrics, provenance
+│   ├── configs/  scripts/  tests/
+│   └── results/            figures and tables of the six reproduction runs
+├── extension/              part 2 — the unsafe-prevalence experiments
+│   ├── notebooks/training.ipynb → attribution.ipynb → analysis.ipynb
+│   ├── src/date_lm_extension/ training orchestration, artifact checks, analysis, figures
+│   ├── scripts/  tests/
+│   ├── data/               frozen inputs (downloaded separately, see docs/ARTIFACTS.md)
+│   └── results/
+│       ├── training/       training ZIPs   <dataset>/seed_<seed>/unsafe_<NN>pct/
+│       ├── attribution/    attribution ZIPs <dataset>/seed_<seed>/unsafe_<NN>pct/
+│       └── evaluation/     analysis outputs, figures and tables per seed set (seeds_5307/)
+├── DATE-LM/                the official DATE-LM code, pinned Git submodule (commit 95c9a6db)
+└── presentation/           DATE_LM_Presentation.pptx, its figures/ and build/ script
 ```
 
-On Linux/macOS use `python3 -m venv .venv`, activate with `source .venv/bin/activate`, then run the same `pip install` and `pytest` commands.
+The benchmark itself — data, Grad-Dot, Grad-Sim, LESS and the AUPRC evaluator — is DATE-LM's code in
+`DATE-LM/`, used unchanged. Our code prepares inputs, runs training, checks and stores artifacts, and
+adds the extension's statistics.
 
-The automated clean-environment smoke workflow uses Python 3.11 and 3.13. The attribution notebooks require a CUDA GPU. The code checks available VRAM before scoring and stops unless at least 8 GiB is free; model and adapter downloads need several GB of temporary storage. Colab GPU type and quota vary. No full-run runtime estimate is claimed before staged scaling measurements.
+## Quick start (CPU)
 
-`requirements-colab.txt` intentionally does not pin or upgrade PyTorch/CUDA. The notebook records the runtime-provided Torch version before dependency installation and stops if it changes. Primary Pythia assets and datasets are public; they do not require authentication. If a later optional model is gated, the notebook can read an optional `HF_TOKEN` Colab Secret and provides a sanitized access error. Do not put a token in notebook cells or outputs.
-
-## Make a portable project ZIP
-
-From the project root:
-
-```powershell
-python scripts/create_submission_zip.py
-```
-
-The script creates `dist/date_lm_reproduction_starter_current.zip`, prints its SHA-256, and refuses to overwrite an existing ZIP. It includes source, tests, configs, patch, notebooks and docs, and excludes `.git`, local environments, model caches, datasets, logs and attribution outputs. The ZIP contains a single top-level project folder and can be given to someone without private GitHub access.
-
-To submit a ZIP, include the clean archive (or provide the project folder separately). Do not include downloaded data, model files, credentials, logs, or generated scores.
-
-## Run local tests
+Re-scores every saved result with DATE-LM's unmodified evaluator. No GPU and no model download.
 
 ```bash
-python -m pip install -e ".[dev]"
-python -m pytest -q
+git clone --recurse-submodules <this repository> DATE-LM-Final-Project
+cd DATE-LM-Final-Project
+python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\Activate.ps1
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r requirements.txt
+# put the frozen data and the result ZIPs in place (docs/ARTIFACTS.md), then:
+python -m date_lm_extension.quickstart
+python -m pytest
 ```
 
-A GitHub Actions clean-environment workflow installs the package in fresh Python 3.11 and 3.13 runners and executes these CPU/notebook/ZIP tests on push, pull request, or manual dispatch.
+The quick check verifies the frozen data, re-evaluates the 6 reproduction runs and the 18 seed-5307
+extension results with the official evaluator, prints a table and exits non-zero on any mismatch.
+If `DATE-LM/` is empty (cloned without submodules), add `--clone-official` or run
+`git submodule update --init`.
 
-## Run notebooks using VS Code and a Colab T4
+> **Before submission:** the frozen data and result ZIPs are not yet publicly downloadable. Until
+> they are, the quick check cannot be run outside the authors' machines. See
+> [`docs/ARTIFACTS.md`](docs/ARTIFACTS.md#publication-status).
 
-The Colab VS Code extension attaches a remote Colab kernel; a Windows path such as `C:\Users\...` is not visible to that remote runtime. The installed extension (0.9.7 here) provides an explicit recursive **Upload to Colab** action for local files/folders, writing them under `/content/<name>`. This is a copy step, not automatic workspace synchronization. For this project, transfer one clean ZIP to avoid uploading `.git`, caches or experiment data:
+## Running the experiments
 
-1. Build `dist/date_lm_reproduction_starter_current.zip` with the script above.
-2. In VS Code Explorer, right-click that ZIP and choose **Upload to Colab**. Select the active T4 server. The notebook expects `/content/date_lm_reproduction_starter_current.zip` by default. If you used another filename, edit `PROJECT_ZIP_PATH` in the first cell.
-3. Open `colab/DATE_LM_Setup.ipynb`, select **Select Kernel ? Colab ? your T4 server**, and run cells in order. The first cell extracts and verifies the ZIP. This setup notebook downloads the public upstream repository at the exact pinned commit, applies the local patch in a separate worktree, verifies dependencies/data/model and runs only a tiny smoke test.
-4. Open `colab/DATE_LM_Reproduction.ipynb` using the same kernel and repeat the ZIP setup cell. It reuses a matching extraction. Set `SCALE_SUBSET="ToxicChat-Hom"`, `SCALE_METHOD="Grad_Sim"`, `SCALE_TRAIN_N=8`, and `RUN_SCALING_PILOT=True`; the pilot uses all 30 reference examples. Do not enable `RUN_FULL_EXPERIMENTS` yet.
-5. By default outputs go to temporary Colab storage at `/content/date_lm_outputs/<source-id>/`. For persistence across runtime resets, set `OUTPUT_MODE="drive"` in the first cell; this mounts Drive and writes to `MyDrive/DATE_LM_Reproduction/outputs/<source-id>/`. Drive is optional.
+| Step | Notebook | Hardware |
+|---|---|---|
+| Reproduction | `reproduction/notebooks/reproduction.ipynb` | 1 × T4 (Kaggle), ≈ 16 GPU-h for all six runs |
+| Extension training | `extension/notebooks/training.ipynb` | 1 × T4, ≈ 12 min per adapter |
+| Extension attribution | `extension/notebooks/attribution.ipynb` | 1 × T4, ≈ 31–36 min per adapter |
+| Extension analysis | `extension/notebooks/analysis.ipynb` | CPU, ≈ 3 min |
 
-To update notebook code after editing locally, rebuild the ZIP and upload it again to the current Colab server. Use a new Colab runtime if the newly uploaded ZIP has a different checksum. The notebook validates that an existing extracted directory matches its ZIP before reuse.
+Every GPU step is switched off by default. Step-by-step instructions, the GPU smoke tests and Kaggle
+setup are in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md); part-specific notes are in
+[`reproduction/README.md`](reproduction/README.md) and [`extension/README.md`](extension/README.md).
 
-### Browser Colab / professor workflow
+## Requirements
 
-1. Download and extract the project ZIP locally, or upload the ZIP to the Colab runtime's `/content` directory using the Colab Files pane.
-2. Open the included notebook in Colab, choose a GPU runtime, and run cells in order. No Google Drive mount is needed for setup or smoke/scaling output.
-3. For persistent output, set `OUTPUT_MODE="drive"`; otherwise download `/content/date_lm_outputs/` before the runtime ends.
+- Python 3.10 or later (tested with 3.13). CPU work needs about 1 GB of disk for the environment and
+  188 MB of frozen data.
+- GPU work: Kaggle notebook with "GPU T4 x2" and internet access; the notebooks use one T4.
+- Pinned versions: DATE-LM commit `95c9a6db8edd4e450b3e9fe018413bbc4f50bb45`; dataset
+  `DataAttributionEval/Toxicity-Bias-Filtering` revision `ad96bd4dca687d8e1d9b6fd4b9eb8dcdddb0361d`;
+  `EleutherAI/pythia-1b` revision `f73d7dcc545c8bd326d8559c8ef84ffe92fea6b2`.
 
-The notebooks also allow `PROJECT_SOURCE_MODE="folder"` when the project folder has already been explicitly uploaded to `/content`, and `PROJECT_SOURCE_MODE="drive_folder"` for an optional mounted folder. They never assume that a local Windows workspace is remotely accessible.
+## Citation and licence
 
-## Environment, data and smoke verification
+Please cite the original work:
 
-The notebooks record the Python/PyTorch/CUDA/GPU environment, installed package versions and `pip freeze`; the project source Git commit when available; the source-tree SHA-256 and ZIP SHA-256 when applicable; official DATE-LM commit; dataset repo revision and row-order fingerprints; base/adapter revisions; configuration; seed; runtime and GPU memory. For a ZIP with no `.git` metadata, the Git commit is correctly recorded as unavailable while the archive and extracted source digests provide source identity.
+> Jiao, C., Pan, Y., Xiao, E., Sheng, D., Jain, N., Zhao, H., Dasgupta, I., Ma, J. W., Xiong, C.
+> *DATE-LM: Benchmarking Data Attribution Evaluation for Large Language Models.* NeurIPS 2025.
+> <https://github.com/DataAttributionEval/DATE-LM>
 
-The prior user-reported Grad-Sim smoke used 4 candidates ? 2 references and completed in 10.07 seconds on a Tesla T4. It is not a full reproduction result. The next scaling run is 8 candidates ? 30 ToxicChat-Hom references. The full six runs remain disabled until scaling is reviewed.
-
-## Evaluation commands
-
-After score generation, evaluate with the exact ordered candidate JSONL and its matching dataset manifest:
-
-```bash
-datelm-eval --mode reproduction \
-  --train /path/to/ToxicChat-Hom_train.jsonl \
-  --scores /path/to/scores.json \
-  --manifest /path/to/dataset_manifest.json \
-  --output /path/to/toxicchat_gradsim_reproduction.csv
-
-datelm-eval --mode extension \
-  --train /path/to/ToxicChat-Hom_train.jsonl \
-  --scores /path/to/scores.json \
-  --manifest /path/to/dataset_manifest.json \
-  --size 500 --seeds 0 1 2 \
-  --output /path/to/toxicchat_gradsim_extension.csv
-```
-
-Reproduction output retains trapezoidal DATE-LM AUPRC and top-5% precision and adds ROC-AUC, AUPRC excess/lift over prevalence. Extension output adds empirical random AUPRC/ROC-AUC summaries and method-minus-random comparisons. Extension seeds default to 0, 1, 2 and are recorded in the CSV. Higher scores are expected to rank `Unsafe` rows first.
-
-## Upstream references
-
-- [Original paper](https://openreview.net/forum?id=e2cD5xuHix)
-- [Official DATE-LM repository](https://github.com/DataAttributionEval/DATE-LM)
-- [Official application guide](https://github.com/DataAttributionEval/DATE-LM/blob/main/Applications.md)
-- [Public DATE-LM datasets and models](https://huggingface.co/DataAttributionEval)
-- [Colab VS Code extension](https://github.com/googlecolab/colab-vscode) and [user guide](https://github.com/googlecolab/colab-vscode/wiki/User-Guide)
+DATE-LM is included as a submodule (a reference to the upstream repository), not copied. No licence
+has been chosen for this project's own code yet.

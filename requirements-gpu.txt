@@ -1,0 +1,15 @@
+# GPU notebooks (Kaggle T4): pinned application stack. Torch/CUDA are intentionally not pinned so the
+# runtime's GPU build is kept; the notebooks verify these pins before importing any model code.
+datasets==3.6.0
+huggingface_hub==0.31.2
+transformers==4.52.4
+peft==0.15.2
+accelerate==1.6.0
+litgpt==0.4.0
+omegaconf==2.3.0
+scikit-learn==1.6.1
+pytest>=7.4
+traker==0.3.2
+# torchao is intentionally excluded: DATE-LM's Pythia/LoRA path does not use it.
+# Runtime setup retains installed versions accepted by PEFT 0.15.2 (>= 0.4.0)
+# and removes older/unknown versions before importing PEFT, without restarting.

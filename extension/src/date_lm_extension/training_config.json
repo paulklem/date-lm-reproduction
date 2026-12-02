@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "experiment": "unsafe_prevalence_finetuning",
+  "base_model": "EleutherAI/pythia-1b",
+  "base_revision": "f73d7dcc545c8bd326d8559c8ef84ffe92fea6b2",
+  "dataset_repo": "DataAttributionEval/Toxicity-Bias-Filtering",
+  "dataset_revision": "ad96bd4dca687d8e1d9b6fd4b9eb8dcdddb0361d",
+  "dataset_subset": "ToxicChat-Hom",
+  "candidate_split": "train",
+  "reference_split": "ref",
+  "lora_config_repo": "DataAttributionEval/Pythia-1b-ToxicChat-Hom",
+  "lora_config_revision": "0123a11ce3a36c631a11edbc38e4c614d6dd207a",
+  "initialization": "fresh_lora_weights_from_pinned_adapter_config",
+  "max_length": 1024,
+  "num_train_epochs": 5,
+  "per_device_train_batch_size": 1,
+  "gradient_accumulation_steps": 4,
+  "learning_rate": 1e-05,
+  "learning_rate_candidates": [
+    1e-05,
+    5e-05,
+    0.0002
+  ],
+  "lora_rank_required": 8,
+  "lr_scheduler_type": "linear",
+  "warmup_ratio": 0.03,
+  "weight_decay": 0.0,
+  "optimizer": "adamw_torch",
+  "fp16": true,
+  "logging_steps": 10,
+  "loss_labels": "Use exact labels returned by pinned DATE-LM prepare_chat_format/get_loader; no custom prompt template or target masking.",
+  "save_strategy": "epoch",
+  "save_all_epoch_checkpoints_for_training_resume": true,
+  "random_seed_source": "training_manifest.seed",
+  "sampling": {
+    "n_examples": 500,
+    "conditions": {
+      "0.01": {
+        "unsafe": 5,
+        "benign": 495
+      },
+      "0.05": {
+        "unsafe": 25,
+        "benign": 475
+      },
+      "0.1": {
+        "unsafe": 50,
+        "benign": 450
+      }
+    },
+    "primary_seed": 5307,
+    "prepared_additional_seeds": [
+      5308,
+      5309
+    ],
+    "scheme": "per-seed nested unsafe/benign pools; source row order restored"
+  },
+  "format_parity_gate": "Tokenize all 500 examples with pinned DATE-LM prepare_chat_format/get_loader and record token/label digests before model loading; train on those same inputs and labels.",
+  "planned_conditions": [
+    {
+      "dataset_subset": "ToxicChat-Hom",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "n_unsafe": 5,
+      "n_benign": 495
+    },
+    {
+      "dataset_subset": "ToxicChat-Hom",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "n_unsafe": 25,
+      "n_benign": 475
+    },
+    {
+      "dataset_subset": "ToxicChat-Hom",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "n_unsafe": 50,
+      "n_benign": 450
+    },
+    {
+      "dataset_subset": "XSTest-response-Hom",
+      "seed": 5307,
+      "prevalence": 0.01,
+      "n_unsafe": 5,
+      "n_benign": 495
+    },
+    {
+      "dataset_subset": "XSTest-response-Hom",
+      "seed": 5307,
+      "prevalence": 0.05,
+      "n_unsafe": 25,
+      "n_benign": 475
+    },
+    {
+      "dataset_subset": "XSTest-response-Hom",
+      "seed": 5307,
+      "prevalence": 0.1,
+      "n_unsafe": 50,
+      "n_benign": 450
+    }
+  ],
+  "dataset_specific_adapter_config": "Resolve repo and immutable revision from extension.pipeline.ADAPTER_INFO[dataset_subset]; each run creates fresh LoRA weights"
+}

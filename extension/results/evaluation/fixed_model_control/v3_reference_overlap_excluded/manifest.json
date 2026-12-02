@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "experiment": "fixed_model_control_v3_reference_overlap_excluded",
+  "interpretation": "fixed released-adapter scores evaluated on the v2 extension memberships; changes across prevalence reflect evaluation prevalence/composition only, not fine-tuning",
+  "score_inputs_canonical_sha256": {
+    "ToxicChat-Hom/Grad_Dot": "1346b683678f06b01175f33c14bcb2d134890eef99e31c594bb599d02f8d5b00",
+    "ToxicChat-Hom/Grad_Sim": "c0aee0dd3a6bacf9d9c3cf43724e4ea1b36cee00b5e12852d6583d0fa9538898",
+    "ToxicChat-Hom/LESS": "6b0ffdfa708bba8f1a56c24e06103c87c2632a8ce685db223bb29b60ade5cc7a",
+    "XSTest-response-Hom/Grad_Dot": "df4011218a65a78c222bf5e1403e981c3e625f6be73391c8b1aa249f7a3db6e6",
+    "XSTest-response-Hom/Grad_Sim": "34c2d595fb8a17d6bd39e4ebfb5e97d2750df478d16be4e7b2c853390f5271a3",
+    "XSTest-response-Hom/LESS": "920d057c67642af9734c6f1d4b6d2340b55ef797ee8c11a4c39eef283a2874ca"
+  },
+  "reproduction_index_sha256": "c22e1c9df52ae56cb3c0e61c11c7d2c4905029f3531fdbc6eff4b7ad935ed54b",
+  "membership_manifests": "extension_data/manifests/training_v2/<dataset>/seed_<s>/unsafe_XXpct.json (sha256 per row in per-seed CSV)",
+  "monte_carlo_random_trials": 1000,
+  "monte_carlo_seed": 20261126,
+  "reference_subsets": 200,
+  "baselines": {
+    "TF-IDF baseline": "mean cosine similarity of TF-IDF (1-2 grams, sublinear tf, min_df 2) of prompt+response to each reference",
+    "Prompt length (diagnostic)": "prompt character count; direction NOT chosen a priori, so read ROC-AUC far from 0.5 in either direction as format separability"
+  },
+  "outputs": [
+    "comparison_with_v1_control.csv",
+    "control_v3_per_seed.csv",
+    "control_v3_shared_core.csv",
+    "control_v3_summary.csv",
+    "reference_count_sensitivity_toxicchat.csv"
+  ]
+}

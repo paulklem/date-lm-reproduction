@@ -1,0 +1,7 @@
+{
+  "name": "date-lm-presentation",
+  "private": true,
+  "description": "Builds ../DATE_LM_Presentation.pptx from ../figures/ (run: npm install && npm run build)",
+  "scripts": { "build": "node build_deck.js ../DATE_LM_Presentation.pptx" },
+  "dependencies": { "pptxgenjs": "^3.12.0" }
+}

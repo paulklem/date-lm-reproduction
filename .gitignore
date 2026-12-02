@@ -3,15 +3,17 @@
 venv/
 env/
 __pycache__/
+*.py[cod]
+*.egg-info/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-*.py[cod]
+.ipynb_checkpoints/
+node_modules/
 
 # Credentials and local configuration
 .env
 .env.*
-!.env.example
 .secrets/
 .netrc
 .pypirc
@@ -22,47 +24,37 @@ service-account*.json
 *.pem
 *.key
 
-# Hugging Face, model weights, and downloaded data
+# Model weights, caches and archives (see docs/ARTIFACTS.md for where they live)
 .cache/
-.cache/huggingface/
 .huggingface/
-huggingface/
-transformers_cache/
 hf_cache/
-HF_HOME/
-models/
 wandb/
-tensorboard/
 *.safetensors
 *.pt
 *.pth
 *.bin
 *.ckpt
-*.model
 *.gguf
+*.zip
+*.npz
 
-# Local benchmark data and generated attribution artifacts
-inputs/*
-!inputs/.gitkeep
-results/*
-!results/.gitkeep
-outputs/
-artifacts/
-checkpoints/
-datasets/
-*.scores.json
-*.scores.csv
+# Frozen inputs: downloaded separately (docs/ARTIFACTS.md); only the README is tracked
+extension/data/*
+!extension/data/README.md
 
-# Runtime logs, temporary files, and notebook checkpoints
-logs/
+# GPU outputs and Kaggle archives (kept locally, published separately)
+extension/results/training/
+extension/results/attribution/
+reproduction/results/kaggle_archives/
+
+# Local output
+quickstart_output/
+dist/
 *.log
 *.tmp
-*.temp
-.ipynb_checkpoints/
 
-# Official upstream checkout; pinned source is fetched by notebooks
-upstream/DATE-LM/
-
-# Portable submission ZIP builds
-dist/
-*.zip
+# Historical project snapshots and ad-hoc local backups
+**/historical_artifacts/
+**/_backup_before_reorganization*/
+**/backup/
+**/backups/

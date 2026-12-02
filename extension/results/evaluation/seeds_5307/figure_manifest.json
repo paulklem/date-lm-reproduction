@@ -1,0 +1,53 @@
+{
+  "generator": "python -m date_lm_extension.figures",
+  "seeds_tag": "seeds_5307",
+  "seeds_plotted": [
+    5307
+  ],
+  "multi_seed_status": "pending",
+  "figures": [
+    "figures/fig_ext_official_auprc_vs_random.png",
+    "figures/fig_ext_prevalence_contrasts.png",
+    "figures/fig_ext_roc_auc_shared_core.png",
+    "figures/fig_ext_trained_vs_untrained.png"
+  ],
+  "tables": [
+    "tables/table_ext_per_condition.csv",
+    "tables/table_ext_contrasts.csv",
+    "EXTENSION_RESULTS.md"
+  ],
+  "sources": {
+    "full_metrics_by_view.csv": {
+      "path": "retrained_evaluation_v1_prespecified/full_metrics_by_view.csv",
+      "sha256": "975c662faf5e3439b08f66b4e389251b18df9b927af61639a513468304574ed9"
+    },
+    "paired_contrasts_bootstrap.csv": {
+      "path": "retrained_evaluation_v1_prespecified/paired_contrasts_bootstrap.csv",
+      "sha256": "dd1c32680d48a04175afb0838f9d87677049b0d25e734ccbf492b6cf8c01b063"
+    },
+    "trained_vs_untrained_unsafe.csv": {
+      "path": "retrained_evaluation_v1_prespecified/trained_vs_untrained_unsafe.csv",
+      "sha256": "b1fc984425a041da6fddcb792fc6c47abc3e69de1642508755c2898d42f85715"
+    },
+    "monotonicity_455_core.csv": {
+      "path": "retrained_evaluation_v1_prespecified/monotonicity_455_core.csv",
+      "sha256": "273fc59a7a740b409cda8abd69bfc04a9414a193c7edc4bec194bf5c2f954755"
+    },
+    "seed_summary_delta_roc_auc.csv": {
+      "path": "retrained_evaluation_v1_prespecified/seed_summary_delta_roc_auc.csv",
+      "sha256": "976eb568436119181f5f4a80202f8d4c045c7dd41264c8ce6e87889a00b18baf"
+    },
+    "decision_rule.json": {
+      "path": "retrained_evaluation_v1_prespecified/decision_rule.json",
+      "sha256": "d5b3eaebe40047045dea984e06bf9b9101d94f22ad4090d8fcc5680b7362e00a"
+    },
+    "multi_seed_status.json": {
+      "path": "retrained_evaluation_v1_prespecified/multi_seed_status.json",
+      "sha256": "2cdb439425608baa4332edd994a51e5909ebfd39173b1f5985554b33856e1f71"
+    },
+    "official_auprc_by_condition.csv": {
+      "path": "official_date_lm_evaluation_v1/official_auprc_by_condition.csv",
+      "sha256": "4224cdae7df4280ba90b66dc80bac2e26dd59448db3dbc0fa006f672cc5f80c7"
+    }
+  }
+}

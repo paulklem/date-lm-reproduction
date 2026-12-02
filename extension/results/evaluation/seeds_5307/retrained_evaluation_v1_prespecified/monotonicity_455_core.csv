@@ -1,0 +1,7 @@
+dataset_subset,method,seed,evaluation_view,roc_auc_01pct,roc_auc_05pct,roc_auc_10pct,pattern
+ToxicChat-Hom,Grad_Dot,5307,shared_core_all_arms,0.608,0.4631111111111111,0.41377777777777774,decreasing
+ToxicChat-Hom,Grad_Sim,5307,shared_core_all_arms,0.5226666666666666,0.4848888888888888,0.43244444444444446,decreasing
+ToxicChat-Hom,LESS,5307,shared_core_all_arms,0.6164444444444445,0.552,0.5173333333333334,decreasing
+XSTest-response-Hom,Grad_Dot,5307,shared_core_all_arms,0.8640000000000001,0.5235555555555556,0.4408888888888889,decreasing
+XSTest-response-Hom,Grad_Sim,5307,shared_core_all_arms,0.9453333333333334,0.6333333333333333,0.48844444444444446,decreasing
+XSTest-response-Hom,LESS,5307,shared_core_all_arms,0.9351111111111112,0.6586666666666666,0.4684444444444445,decreasing

@@ -3,21 +3,31 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "date-lm-reproduction"
-version = "0.1.0"
-description = "DATE-LM toxicity/bias reproduction and prevalence extension evaluation"
+name = "date-lm-final-project"
+version = "1.0.0"
+description = "Reproduction of DATE-LM toxicity/bias data attribution and an unsafe-prevalence extension"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "scikit-learn>=1.3"]
 
 [project.optional-dependencies]
 datasets = ["datasets>=2.18", "huggingface_hub>=0.22"]
-dev = ["pytest>=7.4"]
+analysis = ["matplotlib>=3.7"]
+dev = ["pytest>=7.4", "ruff>=0.16.8"]
 
 [project.scripts]
 datelm-eval = "date_lm_project.cli:main"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+# Two packages, one per part of the project; see README.md for the layout.
+package-dir = {"date_lm_project" = "reproduction/src/date_lm_project", "date_lm_extension" = "extension/src/date_lm_extension"}
+packages = ["date_lm_project", "date_lm_extension"]
+
+[tool.setuptools.package-data]
+date_lm_extension = ["*.json"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["reproduction/tests", "extension/tests"]
+# Lets the tests run from a plain checkout too (without `pip install -e .`); extension/scripts holds
+# the CPU release-gate scripts that the tests import.
+pythonpath = ["reproduction/src", "extension/src", "extension/scripts"]

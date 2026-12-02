@@ -1,0 +1,7 @@
+dataset,method,method_label,roc_auc,chance
+ToxicChat-Hom,Grad_Dot,Grad-Dot,0.6781752577319586,0.5
+ToxicChat-Hom,Grad_Sim,Grad-Sim,0.7799010309278351,0.5
+ToxicChat-Hom,LESS,LESS,0.7687628865979381,0.5
+XSTest-response-Hom,Grad_Dot,Grad-Dot,0.9660575757575757,0.5
+XSTest-response-Hom,Grad_Sim,Grad-Sim,0.9770681818181819,0.5
+XSTest-response-Hom,LESS,LESS,0.9463227272727273,0.5
