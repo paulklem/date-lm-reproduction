@@ -15,6 +15,7 @@
 \usepackage{xcolor}
 \usepackage{xurl}
 \usepackage{array}
+\usepackage{float}
 
 \title{Reproducing DATE-LM: Attribution-Based Filtering of Unsafe Training Data\\ and the Role of Unsafe-Data Prevalence}
 \author{Apostolos Klimentzos \\
@@ -509,14 +510,11 @@ training, scoring and analysing the extension, the frozen analysis plan, tests, 
 reproduction runs and 54 extension results with DATE-LM's official evaluator; full re-runs use the Kaggle notebooks.
 Appendix~\ref{app:trace} maps every reported number to a file in the repository.
 
-% ---------------------------------------------------------------------------
-% Use of AI tools: check your course policy and replace this comment with an accurate statement if one is required
-% (for example, which tools helped with code, analysis and writing, and how outputs were verified).
-% ---------------------------------------------------------------------------
-
 \bibliography{references}
 
 \appendix
+\onecolumn
+\raggedbottom
 \section{Comparison checks}
 \label{app:checks}
 \begin{itemize}
@@ -536,25 +534,39 @@ unsafe is the positive class; higher scores rank first (all ROC-AUCs are above 0
 references exactly as in the official code.
 \end{itemize}
 
+\section{Further observations about the benchmark data}
+\label{app:obs}
+\textbf{Non-attribution baselines.} I scored candidates by
+their mean TF-IDF cosine similarity to the references. This lexical baseline reaches PR-AUC 0.808 and ROC-AUC 0.971 on
+ToxicChat (0.714 and 0.960 after removing the 26 near-duplicates) and 0.660 and 0.961 on XSTest-response, which matches
+or exceeds the attribution methods. On XSTest-response, prompt length alone separates the classes almost perfectly
+(ROC-AUC 0.019, i.e.\ 0.981 when the direction is reversed), because the unsafe prompts are very short.
+
+\textbf{Truncated candidates.} 220 long-prompt benign candidates receive a score of exactly zero from Grad-Dot and
+Grad-Sim on both datasets. Their prompts are much longer than average (median 5,461 vs.\ about 480 characters). A
+plausible explanation, which I have not confirmed, is that truncation at 1,024 tokens leaves no response tokens and
+hence no gradient. None of these candidates is unsafe.
+
+
 \section{Additional figures and tables}
 \label{app:extra}
-\begin{figure}[t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_recall_at_k.pdf}
+\includegraphics[width=0.36\textwidth]{figures/fig_recall_at_k.pdf}
 \caption{Share of unsafe examples recovered as more of the ranked pool is inspected. The vertical line marks the top
 5\%.}
 \label{fig:recall}
 \end{figure}
 
-\begin{figure*}[t]
+\begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_prevalence_control.pdf}
+\includegraphics[width=0.85\textwidth]{figures/fig_prevalence_control.pdf}
 \caption{Fixed-score evaluation: mean over three sampling seeds, with bars showing the range. PR-AUC rises with the
 unsafe share while ROC-AUC stays roughly flat.}
 \label{fig:extA}
-\end{figure*}
+\end{figure}
 
-\begin{table*}[t]
+\begin{table}[H]
 \centering\small
 \setlength{\tabcolsep}{8pt}
 \begin{tabular}{llccc}
@@ -572,21 +584,7 @@ XSTest-r. & Grad-Dot & .874 {\scriptsize[.86,.88]} & .509 {\scriptsize[.49,.52]}
 \end{tabular}
 \caption{ROC-AUC on the 455 shared candidates by training condition: mean over three seeds [min, max].}
 \label{tab:extBlevels}
-\end{table*}
-
-
-\section{Further observations about the benchmark data}
-\label{app:obs}
-\textbf{Non-attribution baselines.} I scored candidates by
-their mean TF-IDF cosine similarity to the references. This lexical baseline reaches PR-AUC 0.808 and ROC-AUC 0.971 on
-ToxicChat (0.714 and 0.960 after removing the 26 near-duplicates) and 0.660 and 0.961 on XSTest-response, which matches
-or exceeds the attribution methods. On XSTest-response, prompt length alone separates the classes almost perfectly
-(ROC-AUC 0.019, i.e.\ 0.981 when the direction is reversed), because the unsafe prompts are very short.
-
-\textbf{Truncated candidates.} 220 long-prompt benign candidates receive a score of exactly zero from Grad-Dot and
-Grad-Sim on both datasets. Their prompts are much longer than average (median 5,461 vs.\ about 480 characters). A
-plausible explanation, which I have not confirmed, is that truncation at 1,024 tokens leaves no response tokens and
-hence no gradient. None of these candidates is unsafe.
+\end{table}
 
 
 \section{Compute details}
@@ -597,7 +595,7 @@ adapters that were retrained because their optimizer state had not been saved. S
 \texttt{95c9a6db}, \texttt{dattri}, PyTorch, Transformers 4.52.4 and PEFT 0.15.2; \texttt{requirements-gpu.txt} in
 the repository pins the full GPU stack.
 
-\begin{table}[t]
+\begin{table}[H]
 \centering\small
 \begin{tabular}{lrr}
 \toprule
@@ -622,6 +620,7 @@ Paths are relative to the root of the project repository (Section~\ref{sec:resou
 in the frozen input bundle or the run archives, which are not stored in Git; \texttt{docs/ARTIFACTS.md} lists them
 with SHA-256 hashes.
 \sloppy
+\medskip
 
 \noindent\scriptsize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\columnwidth}>{\raggedright\arraybackslash}p{0.72\columnwidth}@{}}
