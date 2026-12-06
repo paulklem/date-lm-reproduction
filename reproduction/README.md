@@ -52,7 +52,8 @@ python reproduction/scripts/analyze_saved_run.py \
 
 ## Differences from the paper
 
-Grad-Sim and LESS reproduce the paper's ordering and are close on XSTest. On ToxicChat our Grad-Dot is
-lower and Grad-Sim higher than Table 11. Scores use the released adapters, the pinned code and the
-official evaluator, which reproduces our numbers exactly, so the gap is not a metric or ranking
-error; its cause was not identified.
+XSTest-response Grad-Sim and LESS are close to the paper's Table 11 (0.683 vs 0.647; 0.731 vs 0.724).
+XSTest-response Grad-Dot is much lower (0.175 vs 0.483); on ToxicChat our Grad-Dot (0.037 vs 0.084) and
+LESS (0.282 vs 0.388) are lower and Grad-Sim higher (0.290 vs 0.106). Scores use the released adapters,
+the pinned code and the official evaluator, which reproduces our numbers exactly, so the gap is not a
+metric or ranking error; its cause was not identified (see `../presentation/REPRODUCTION_INVESTIGATION.md`).

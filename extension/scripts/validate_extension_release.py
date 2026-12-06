@@ -105,21 +105,21 @@ def run_gate(run_root: Path, *, extension_data_dir: Path | None, skip_pinned_int
         stages["pinned_cpu_integration"] = {
             "status": "NOT_RUN", "reason": "Explicitly skipped; this prevents READY.",
             "required_command": [
-                sys.executable, str(PROJECT_DIR / "scripts" / "validate_extension_cpu.py"),
+                sys.executable, str(PROJECT_DIR / "extension" / "scripts" / "validate_extension_cpu.py"),
                 "--subset", "all", "--stage", "audit", "--repeat", "--run-root", str(run_root / "pinned_cpu"),
             ],
         }
         stages["pilot_preflight"] = {
             "status": "NOT_RUN", "reason": "Mandatory actual notebook pilot branch preflight was skipped; this prevents READY.",
             "required_command": [
-                sys.executable, str(PROJECT_DIR / "scripts" / "validate_extension_cpu.py"),
+                sys.executable, str(PROJECT_DIR / "extension" / "scripts" / "validate_extension_cpu.py"),
                 "--subset", "all", "--stage", "pilot_preflight", "--repeat",
                 "--run-root", str(run_root / "pilot_preflight"),
             ],
         }
     else:
         integration_command = [
-            sys.executable, str(PROJECT_DIR / "scripts" / "validate_extension_cpu.py"),
+            sys.executable, str(PROJECT_DIR / "extension" / "scripts" / "validate_extension_cpu.py"),
             "--subset", "all", "--stage", "audit", "--repeat", "--run-root", str(run_root / "pinned_cpu"),
         ]
         if extension_data_dir is not None:
@@ -130,7 +130,7 @@ def run_gate(run_root: Path, *, extension_data_dir: Path | None, skip_pinned_int
         )
 
         pilot_command = [
-            sys.executable, str(PROJECT_DIR / "scripts" / "validate_extension_cpu.py"),
+            sys.executable, str(PROJECT_DIR / "extension" / "scripts" / "validate_extension_cpu.py"),
             "--subset", "all", "--stage", "pilot_preflight", "--repeat",
             "--run-root", str(run_root / "pilot_preflight"),
         ]

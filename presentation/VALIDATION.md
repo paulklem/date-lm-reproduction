@@ -41,7 +41,7 @@ slide 7, and slides 9–13 became slides 8–12.
 | 11 | Random AUPRC baseline 0.016 (1 %) → 0.105 (10 %); official AUPRC means | `full_metrics_by_view.csv` (`random_pr_auc_mc_mean`), `official_auprc_by_condition.csv` |
 | 11 | Membership AUC 0.046–0.476, below 0.5 in 54 of 54 | `trained_vs_untrained_unsafe.csv` |
 | 12 | T4 GPUs, ≈ 16 GPU-hours, ≈ 12 min training + 31–36 min scoring, package versions | `runtime_resources.csv`, `extension/README.md`, `requirements-gpu.txt` |
-| 13 | TF-IDF ROC-AUC 0.971 / 0.961 | `final_report/data/full_pool_baselines.csv` |
+| 13 | TF-IDF ROC-AUC 0.971 / 0.961 | `paper/data/full_pool_baselines.csv` |
 
 ## Separation and wording checks
 

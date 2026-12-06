@@ -4,7 +4,7 @@ Three levels, from cheapest to most expensive.
 
 | Level | Needs | Time | Shows |
 |---|---|---|---|
-| 1. CPU verification | CPU, frozen data and result ZIPs | minutes | every reported number re-computes from the saved scores with DATE-LM's evaluator |
+| 1. CPU verification | CPU, and `artifacts/date-lm-reproduction-artifacts.zip` unpacked | minutes | every reported number re-computes from the saved scores with DATE-LM's evaluator |
 | 2. GPU smoke tests | one T4 on Kaggle | 10–20 min each | the GPU code paths run, on a handful of rows |
 | 3. Full experiments | one T4 per session | ≈ 16 GPU-h (part 1) + ≈ 4.5 GPU-h per training seed (part 2) | regenerates every score from scratch |
 
@@ -29,6 +29,10 @@ Tested on 2026-12-01 in a new virtual environment (Python 3.13, torch 2.15.0+cpu
 PyTorch avoids a multi-gigabyte CUDA download; DATE-LM's evaluator imports torch but runs no model.
 
 ### Place the data
+
+From the repository root, `unzip artifacts/date-lm-reproduction-artifacts.zip` (PowerShell:
+`Expand-Archive artifacts\date-lm-reproduction-artifacts.zip -DestinationPath .`) puts the first two
+items below in place; the third is already in Git.
 
 ```
 extension/data/                                   frozen inputs (datasets/, manifests/, audits/, inputs/)

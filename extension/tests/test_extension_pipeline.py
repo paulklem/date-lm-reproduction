@@ -718,7 +718,7 @@ def test_attribution_only_restore_is_never_a_training_output(tmp_path):
         assert_training_output_not_attribution_restore(adapter_dir)
     with pytest.raises(ValueError, match="cannot be trained or resumed"):
         assert_training_output_not_attribution_restore(restore_root / "adapters" / "other-condition")
-    assert_training_output_not_attribution_restore(tmp_path / "new_training_run") is None
+    assert assert_training_output_not_attribution_restore(tmp_path / "new_training_run") is None
 
 
 def _make_run_archive(path: Path, *, subset=SUBSET, methods=("Grad_Dot", "Grad_Sim", "LESS"), two_gpu_less=False):

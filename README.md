@@ -98,22 +98,68 @@ without submodules), run `git submodule update --init` or add `--clone-official`
 To recompute the extension's statistics and figures from the saved scores, see
 [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md#re-run-the-extension-analysis-and-figures).
 
-### 2. Full re-runs on a GPU (Kaggle)
+### 2. Recreate everything from scratch on a GPU (Kaggle)
 
-The GPU steps compute the attribution scores and train the extension adapters from scratch with the public
-dataset, base model and released checkpoints from Hugging Face. They run as Kaggle notebooks (one T4):
+The GPU steps recompute every score and retrain every extension adapter from the public dataset, base
+model and released checkpoints on Hugging Face. They run as Kaggle notebooks on one T4 GPU. Each GPU
+step is switched off by default; you turn on one flag per session in the notebook's control cell. Run
+these notebooks on Kaggle (or another disposable GPU environment): they install pinned packages into the
+running Python environment.
 
-| Step | Notebook | Time on one T4 |
-|---|---|---|
-| Reproduction: score 2 datasets × 3 methods with the released adapters | `reproduction/notebooks/reproduction.ipynb` | 2–5 h per run, ≈ 16 h for all six |
-| Extension: train one adapter (dataset × unsafe share × seed) | `extension/notebooks/training.ipynb` | ≈ 12 min per adapter |
-| Extension: score one adapter with Grad-Dot, Grad-Sim and LESS | `extension/notebooks/attribution.ipynb` | ≈ 30–36 min per adapter |
-| Extension: statistics, tables and figures | `extension/notebooks/analysis.ipynb` | CPU, a few minutes |
+**One-time Kaggle setup** (details: [`REPRODUCIBILITY.md` §4](REPRODUCIBILITY.md#4-kaggle-setup)):
 
-Every GPU step is switched off by default and has a short smoke-test mode. Upload the project code ZIP
-(`python -m date_lm_project.source_zip --output dist/code.zip`) and the contents of `extension/data/` plus
-`extension/results/training/learning_rate_selection/learning_rate_evidence.zip` as Kaggle datasets and attach them to the notebook; step-by-step instructions are in
-[`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) (§2 smoke tests, §3 full experiments, §4 Kaggle setup).
+1. Build the code package: `python -m date_lm_project.source_zip --output dist/date_lm_project.zip`.
+2. Create two Kaggle Datasets: one with that code ZIP, and one named `extension_data` with the contents
+   of `extension/data/` (from the artifacts ZIP above) plus
+   `extension/results/training/learning_rate_selection/learning_rate_evidence.zip`.
+3. For each run: *File → Import notebook* (from `reproduction/notebooks/` or `extension/notebooks/`),
+   Accelerator **GPU T4 x2**, Internet **on**, attach the datasets. Download every ZIP the notebook
+   writes to `/kaggle/working` before the session ends.
+
+**Part 1: reproduction** (`reproduction/notebooks/reproduction.ipynb`, ≈ 16 GPU-hours in total). For each
+dataset (`SELECTED_SUBSET`: `ToxicChat-Hom`, `XSTest-response-Hom`) and method (`SELECTED_METHOD`:
+`Grad_Dot`, `Grad_Sim`, `LESS`), set `RUN_FULL_CHUNKED = True` and run all cells (optional checks first:
+`RUN_CHUNK_EQUIVALENCE`, then `RUN_RESOURCE_PILOT`). An interrupted run resumes when its last ZIP is
+attached as `CHECKPOINT_INPUT`. Analyse a finished run on CPU with
+`python reproduction/scripts/analyze_saved_run.py --run-dir <extracted run folder>`
+([`reproduction/README.md`](reproduction/README.md)).
+
+**Part 2: extension** (18 conditions = 2 datasets × unsafe share 1 %, 5 %, 10 % × seeds 5307, 5308, 5309;
+≈ 4.4 GPU-hours per seed). For each condition:
+
+1. **Train** with `extension/notebooks/training.ipynb`: set `SELECTED_SUBSET`, `SELECTED_PREVALENCE`,
+   `SELECTED_SEED` and `RUN_FULL_TRAINING = True` (≈ 12 min). Download the training ZIP.
+2. **Score** with `extension/notebooks/attribution.ipynb`: attach that training ZIP, set the same
+   condition, `RESTORE_TRAINING_BACKUP = True`, `SELECTED_METHODS = ["Grad_Dot", "Grad_Sim", "LESS"]` and
+   `RUN_EXTENSION_ATTRIBUTION = True` (≈ 30–36 min for all three methods). Download the attribution ZIP.
+3. **File** both ZIPs locally: `python -m date_lm_extension.file_results <downloaded ZIPs>` (places each by
+   the identity inside it; never overwrites).
+
+The training sets, scoring lists and learning rate (2e-4) are frozen in `extension/data/` and the
+learning-rate evidence ZIP; the notebooks verify them and do not resample anything.
+
+**Part 3: analysis, tables and figures** (CPU, ≈ 10 min):
+
+```bash
+python -m pip install nbconvert ipykernel
+cd extension/notebooks
+DATE_LM_EVALUATION_DIR=/tmp/evaluation jupyter nbconvert --to notebook --execute analysis.ipynb --output-dir /tmp
+cd ../..
+python -m date_lm_extension.figures --evaluation /tmp/evaluation
+python -m date_lm_extension.quickstart            # re-checks every filed ZIP with the official evaluator
+```
+
+Outputs are write-once, so the analysis writes to a new folder; compare it with
+`extension/results/evaluation/seeds_5307-5308-5309/`. Tested on 2026-12-06 from the saved ZIPs: every
+CSV and JSON result was reproduced byte-for-byte (only a provenance field recording a local path differs),
+and the figures are pixel-identical.
+
+**Part 4: report and slides.** `cd paper && latexmk -pdf main.tex` builds the report
+([`paper/README.md`](paper/README.md)); `cd presentation/build && npm install && npm run build` rebuilds
+the slides ([`presentation/README.md`](presentation/README.md)).
+
+Short GPU smoke tests for each notebook, troubleshooting and every option are in
+[`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ## Requirements
 
