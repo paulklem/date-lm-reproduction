@@ -32,7 +32,7 @@ PyTorch avoids a multi-gigabyte CUDA download; DATE-LM's evaluator imports torch
 
 ```
 extension/data/                                   frozen inputs (datasets/, manifests/, audits/, inputs/)
-extension/results/attribution/**/*.zip            the six seed-5307 attribution ZIPs
+extension/results/attribution/**/*.zip            the 18 attribution ZIPs (6 per seed, seeds 5307-5309)
 extension/results/evaluation/fixed_model_control/ fixed-model control v3 (analysis notebook only)
 ```
 
@@ -57,12 +57,14 @@ Options: `--clone-official` (clone DATE-LM if `DATE-LM/` is empty), `--official-
 Expected ending:
 
 ```
-Results: .../quickstart_output/run_<time>/quickstart_results.md  (24 rows)
+Results: .../quickstart_output/run_<time>/quickstart_results.md  (60 rows)
 PASS: all checks succeeded.
 ```
 
 The expected values are `reproduction/results/tables/official_date_lm_vs_project_auprc.csv` and
-`extension/results/evaluation/seeds_5307/tables/table_ext_per_condition.csv`.
+`extension/results/evaluation/seeds_5307-5308-5309/official_date_lm_evaluation_v1/official_auprc_by_condition.csv`
+(one row per seed, condition and method). Last run on 2026-12-06 with all 18 attribution ZIPs: 60 rows,
+PASS; the 54 extension values match that file to within the table's 6-decimal rounding.
 
 ### Tests
 
@@ -72,7 +74,7 @@ python -m pytest
 
 Tests that need data outside Git skip themselves when it is missing. With the data in the default
 places and the `DATE-LM/` submodule checked out they run automatically (tested from a fresh copy:
-173 passed, 8 skipped). The remaining ones need:
+179 passed, 8 skipped on 2026-12-06). The remaining ones need:
 
 | Variable | Enables |
 |---|---|
@@ -91,10 +93,11 @@ python -m date_lm_extension.figures --evaluation /tmp/evaluation
 ```
 
 (PowerShell: `$env:DATE_LM_EVALUATION_DIR="$env:TEMP\evaluation"`.) Outputs are write-once, so point
-`DATE_LM_EVALUATION_DIR` at a new folder to compare with the stored `extension/results/evaluation/seeds_5307/`.
-Tested on 2026-12-01: every CSV/JSON result and every PNG figure was reproduced byte-for-byte; the
-only differences are two provenance fields that record file locations (the evaluation module's path
-and the local DATE-LM path).
+`DATE_LM_EVALUATION_DIR` at a new folder to compare with the stored
+`extension/results/evaluation/seeds_5307-5308-5309/` (all three seeds' ZIPs in place) or
+`extension/results/evaluation/seeds_5307/` (seed 5307 only). Tested on 2026-12-01 for seed 5307: every
+CSV/JSON result and every PNG figure was reproduced byte-for-byte; the only differences are two
+provenance fields that record file locations (the evaluation module's path and the local DATE-LM path).
 
 ### Official DATE-LM evaluation
 
@@ -186,4 +189,4 @@ inputs above are the simpler arrangement.
 | `Project not found; set DATE_LM_PROJECT_DIR` (Kaggle) | the project dataset is missing or from an older layout; re-create it with `date_lm_project.source_zip` |
 | `Torch was initialized with more than one visible GPU` | restart the kernel and run from the first cell |
 | LESS gate fails / no optimizer state | only optimizer-preserving training ZIPs (`*_FULL_AttributionReady_*`, `*_SelectedLR_Replacement_*`) support LESS; moments are never reconstructed |
-| No multi-seed table | expected until all 18 results of seeds 5308 and 5309 exist (`MULTI_SEED_PENDING.md`) |
+| No multi-seed table | the analysis found fewer than all 54 results; check that all 18 attribution ZIPs are in place (`MULTI_SEED_PENDING.md` lists what is missing) |

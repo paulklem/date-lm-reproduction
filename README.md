@@ -14,11 +14,17 @@ that behaves unsafely, find the training examples responsible. This project
 | Part | Status |
 |---|---|
 | Reproduction, 2 datasets × 3 methods | Complete |
-| Extension, training seed 5307 (6 adapters × 3 methods) | Complete |
-| Extension, training seeds 5308 and 5309 | **Pending** (being run on Kaggle) |
-| Multi-seed analysis and final slide | **Pending** until both seeds finish |
+| Extension, seeds 5307, 5308, 5309 (18 adapters, each scored with 3 methods = 54 results) | Complete |
+| Multi-seed analysis (`multi_seed_status.json`: `complete`) | Complete |
+| Final paper ([`paper/`](paper/)) and presentation ([`presentation/`](presentation/)) | Complete |
 
-Findings: [`docs/RESULTS.md`](docs/RESULTS.md).
+**Main findings.** The released adapters reproduce the paper's XSTest Grad-Sim and LESS AUPRC
+approximately (0.683 vs 0.647; 0.731 vs 0.724); Grad-Dot on both datasets and all three methods on
+ToxicChat differ, and the cause was not identified. In the extension, raising the unsafe share from
+1 % to 10 % was associated with lower attribution ROC-AUC on the same 455 shared candidates: clearly on
+XSTest (mean Δ −0.55 / −0.57 / −0.53 for Grad-Dot / Grad-Sim / LESS, 9 of 9 runs negative), not
+distinguishable from noise on ToxicChat (−0.18 / −0.06 / −0.07, 7 of 9 negative). Full numbers:
+[`docs/RESULTS.md`](docs/RESULTS.md); write-up: [`paper/main.pdf`](paper/main.pdf).
 
 ## Repository layout
 
@@ -41,55 +47,73 @@ DATE-LM-Final-Project/
 │   ├── notebooks/training.ipynb → attribution.ipynb → analysis.ipynb
 │   ├── src/date_lm_extension/ training orchestration, artifact checks, analysis, figures
 │   ├── scripts/  tests/
-│   ├── data/               frozen inputs (downloaded separately, see docs/ARTIFACTS.md)
+│   ├── data/               frozen inputs (unpacked from artifacts/, see docs/ARTIFACTS.md)
 │   └── results/
 │       ├── training/       training ZIPs   <dataset>/seed_<seed>/unsafe_<NN>pct/
 │       ├── attribution/    attribution ZIPs <dataset>/seed_<seed>/unsafe_<NN>pct/
-│       └── evaluation/     analysis outputs, figures and tables per seed set (seeds_5307/)
+│       └── evaluation/     analysis outputs per seed set: seeds_5307-5308-5309/ (final),
+│                           seeds_5307/ (the earlier single-seed run, kept for history)
 ├── DATE-LM/                the official DATE-LM code, pinned Git submodule (commit 95c9a6db)
-└── presentation/           DATE_LM_Presentation.pptx, its figures/ and build/ script
+├── artifacts/              date-lm-reproduction-artifacts.zip: frozen inputs + saved results for the quick check
+├── paper/                  final report: main.tex, main.pdf, figures/, data/, scripts/
+└── presentation/           DATE_LM_Presentation.pptx, figures/, build/ script, speaker guide
 ```
 
 The benchmark itself — data, Grad-Dot, Grad-Sim, LESS and the AUPRC evaluator — is DATE-LM's code in
 `DATE-LM/`, used unchanged. Our code prepares inputs, runs training, checks and stores artifacts, and
 adds the extension's statistics.
 
-## Quick start (CPU)
+## How to run the experiments
 
-Re-scores every saved result with DATE-LM's unmodified evaluator. No GPU and no model download.
+### 1. Quick check on CPU (the check itself takes under a minute)
+
+Re-scores every saved result with DATE-LM's unmodified evaluator. Needs no GPU and downloads no model.
 
 ```bash
-git clone --recurse-submodules <this repository> DATE-LM-Final-Project
+git clone --recurse-submodules https://github.com/paulklem/date-lm-reproduction.git DATE-LM-Final-Project
 cd DATE-LM-Final-Project
 python -m venv .venv && source .venv/bin/activate        # Windows: .venv\Scripts\Activate.ps1
 python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
-# put the frozen data and the result ZIPs in place (docs/ARTIFACTS.md), then:
-python -m date_lm_extension.quickstart
-python -m pytest
+
+# unpack the frozen inputs and saved attribution results shipped in artifacts/ (91 MB zip)
+unzip artifacts/date-lm-reproduction-artifacts.zip   # in the repository root; fills extension/data/ and extension/results/
+# (Windows PowerShell: Expand-Archive artifacts\date-lm-reproduction-artifacts.zip -DestinationPath .)
+
+python -m date_lm_extension.quickstart          # expected ending: "(60 rows)" and "PASS: all checks succeeded."
+python -m pytest                                # expected: 183 passed, 4 skipped
 ```
 
-The quick check verifies the frozen data, re-evaluates the 6 reproduction runs and the 18 seed-5307
-extension results with the official evaluator, prints a table and exits non-zero on any mismatch.
-If `DATE-LM/` is empty (cloned without submodules), add `--clone-official` or run
-`git submodule update --init`.
+`artifacts/date-lm-reproduction-artifacts.zip` (SHA-256 `b28b84243774e4f4318d4c1626779933f31db36299fc1f42595edbbbd93b340d`)
+holds `extension/data/` (the frozen training sets, scoring lists, audits and the reproduction score vectors),
+the 18 attribution ZIPs in `extension/results/attribution/` and the learning-rate evidence. The quick
+check verifies every file against the frozen index before using it.
 
-> **Before submission:** the frozen data and result ZIPs are not yet publicly downloadable. Until
-> they are, the quick check cannot be run outside the authors' machines. See
-> [`docs/ARTIFACTS.md`](docs/ARTIFACTS.md#publication-status).
+The quick check verifies the frozen data, re-evaluates the 6 reproduction runs and the 54 extension
+results (3 seeds × 6 adapters × 3 methods) with the official evaluator, prints a 60-row table
+(`quickstart_output/run_<time>/quickstart_results.md`) and exits non-zero on any mismatch. Tested on
+2026-12-06 from a fresh copy with only the repository and this ZIP: PASS (the check took 10 s). If `DATE-LM/` is empty (cloned
+without submodules), run `git submodule update --init` or add `--clone-official`.
 
-## Running the experiments
+To recompute the extension's statistics and figures from the saved scores, see
+[`REPRODUCIBILITY.md`](REPRODUCIBILITY.md#re-run-the-extension-analysis-and-figures).
 
-| Step | Notebook | Hardware |
+### 2. Full re-runs on a GPU (Kaggle)
+
+The GPU steps compute the attribution scores and train the extension adapters from scratch with the public
+dataset, base model and released checkpoints from Hugging Face. They run as Kaggle notebooks (one T4):
+
+| Step | Notebook | Time on one T4 |
 |---|---|---|
-| Reproduction | `reproduction/notebooks/reproduction.ipynb` | 1 × T4 (Kaggle), ≈ 16 GPU-h for all six runs |
-| Extension training | `extension/notebooks/training.ipynb` | 1 × T4, ≈ 12 min per adapter |
-| Extension attribution | `extension/notebooks/attribution.ipynb` | 1 × T4, ≈ 31–36 min per adapter |
-| Extension analysis | `extension/notebooks/analysis.ipynb` | CPU, ≈ 3 min |
+| Reproduction: score 2 datasets × 3 methods with the released adapters | `reproduction/notebooks/reproduction.ipynb` | 2–5 h per run, ≈ 16 h for all six |
+| Extension: train one adapter (dataset × unsafe share × seed) | `extension/notebooks/training.ipynb` | ≈ 12 min per adapter |
+| Extension: score one adapter with Grad-Dot, Grad-Sim and LESS | `extension/notebooks/attribution.ipynb` | ≈ 30–36 min per adapter |
+| Extension: statistics, tables and figures | `extension/notebooks/analysis.ipynb` | CPU, a few minutes |
 
-Every GPU step is switched off by default. Step-by-step instructions, the GPU smoke tests and Kaggle
-setup are in [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md); part-specific notes are in
-[`reproduction/README.md`](reproduction/README.md) and [`extension/README.md`](extension/README.md).
+Every GPU step is switched off by default and has a short smoke-test mode. Upload the project code ZIP
+(`python -m date_lm_project.source_zip --output dist/code.zip`) and the contents of `extension/data/` plus
+`extension/results/training/learning_rate_selection/learning_rate_evidence.zip` as Kaggle datasets and attach them to the notebook; step-by-step instructions are in
+[`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) (§2 smoke tests, §3 full experiments, §4 Kaggle setup).
 
 ## Requirements
 

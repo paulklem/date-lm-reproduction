@@ -48,33 +48,35 @@ extension/
 └── results/
     ├── training/<dataset>/seed_<seed>/unsafe_<NN>pct/*.zip       + learning_rate_selection/
     ├── attribution/<dataset>/seed_<seed>/unsafe_<NN>pct/*.zip    + kaggle_provenance/
-    └── evaluation/seeds_5307/   official_date_lm_evaluation_v1/, retrained_evaluation_v1_prespecified/,
-                                 retrained_analysis_v2_…/, figures/, tables/, EXTENSION_RESULTS.md
+    └── evaluation/seeds_5307-5308-5309/   final three-seed analysis: official_date_lm_evaluation_v1/,
+                                 retrained_evaluation_v1_prespecified/, retrained_analysis_v2_…/,
+                                 figures/, tables/, EXTENSION_RESULTS.md
+                  seeds_5307/    the earlier seed-5307-only analysis (kept unchanged for history)
                   fixed_model_control/v3_reference_overlap_excluded/   (Extension A, read-only input)
 ```
 
 Training and attribution ZIPs are ignored by Git (see `../docs/ARTIFACTS.md`); evaluation outputs are
 tracked. Every output path contains the seed, and every write is write-once, so a result of one seed
-can never replace another's. A run of the analysis with seeds 5307–5309 writes a new
-`seeds_5307-5308-5309/` folder next to `seeds_5307/`.
+can never replace another's. The three-seed analysis was written to a new `seeds_5307-5308-5309/`
+folder next to `seeds_5307/`; the older folder's `MULTI_SEED_PENDING.md` describes that earlier run
+only and is superseded.
 
-## Status of seeds 5308 and 5309
+## Status: all three seeds complete
 
-Seed 5307 is complete (6 adapters × 3 methods). The frozen plan (rule D3) also requires seeds 5308
-and 5309; they are being trained and scored on Kaggle. Multi-seed results and the final slide stay
-pending until all 36 of their results exist; the code does not average incomplete seeds.
+Seeds 5307, 5308 and 5309 are complete: 18 adapters, each scored with Grad-Dot, Grad-Sim and LESS
+(54 results). `results/evaluation/seeds_5307-5308-5309/retrained_evaluation_v1_prespecified/multi_seed_status.json`
+reports `"multi_seed_status": "complete"` with no missing results, and the CPU quick check passes on all
+18 attribution ZIPs (60 rows including the reproduction, 2026-12-06). The summary of the final numbers
+is `results/evaluation/seeds_5307-5308-5309/EXTENSION_RESULTS.md`; the write-up is `../paper/main.pdf`.
 
-When a seed's ZIPs arrive:
+To re-run from the ZIPs:
 
-1. `python -m date_lm_extension.file_results ~/Downloads/DATE-LM_*seed5308*.zip` (copies them into
-   place by their embedded identity; refuses to overwrite).
-2. When all 18 attribution ZIPs of 5308 and 5309 are filed, run `notebooks/analysis.ipynb`. It writes
-   `results/evaluation/seeds_5307-5308-5309/`; `retrained_evaluation_v1_prespecified/multi_seed_status.json`
-   must say `"multi_seed_status": "complete"`.
-3. `python -m date_lm_extension.figures` (picks the largest seed set) and
-   `python -m date_lm_extension.quickstart` (re-checks every ZIP it finds).
-4. Copy the new figures into `../presentation/figures/` under new names, fill slide 11, and update
-   `../docs/RESULTS.md`. Apply the decision rule and wording limit exactly as frozen.
+1. File downloaded ZIPs with `python -m date_lm_extension.file_results <ZIP paths>`; it copies them by
+   their embedded identity and refuses to overwrite different artifacts.
+2. Run `notebooks/analysis.ipynb` with `DATE_LM_EVALUATION_DIR` pointing at a new folder (outputs are
+   write-once) and compare with `results/evaluation/seeds_5307-5308-5309/`.
+3. `python -m date_lm_extension.figures --evaluation <that folder>` and
+   `python -m date_lm_extension.quickstart`.
 
 ## Kaggle compatibility
 
@@ -103,8 +105,8 @@ the old code).
 Rebuild it with `python -m date_lm_project.source_zip --output dist/<name>.zip` and upload it as a new
 version. Notebook and project dataset must come from the same version.
 
-**Seeds 5308/5309 in progress.** Sessions that are already set up with the old notebooks and the old
-project dataset can finish unchanged: Kaggle keeps that dataset version, and their ZIPs are fully
+**Existing Kaggle sessions for seeds 5308/5309.** Sessions already set up with the old notebooks and old
+project dataset can finish attribution unchanged: Kaggle keeps that dataset version, and their ZIPs are fully
 compatible. Switch to the new notebooks together with the rebuilt project dataset, not one without
 the other.
 

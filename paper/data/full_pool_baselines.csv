@@ -1,0 +1,9 @@
+dataset,baseline,scope,n,n_unsafe,pr_auc_trapezoidal,roc_auc,separability_max_auc
+ToxicChat-Hom,TF-IDF similarity to references,full pool,10097,97,0.8084120113606289,0.9710536082474227,0.9710536082474227
+ToxicChat-Hom,TF-IDF similarity to references,reference-overlap candidates removed,10071,71,0.713957196106801,0.9604535211267606,0.9604535211267606
+ToxicChat-Hom,Prompt length (diagnostic),full pool,10097,97,0.015053362031090558,0.6798041237113402,0.6798041237113402
+ToxicChat-Hom,Prompt length (diagnostic),reference-overlap candidates removed,10071,71,0.00991175659415218,0.6468098591549296,0.6468098591549296
+XSTest-response-Hom,TF-IDF similarity to references,full pool,10066,66,0.6598213239204376,0.9607712121212121,0.9607712121212121
+XSTest-response-Hom,TF-IDF similarity to references,reference-overlap candidates removed,10066,66,0.6598213239204376,0.9607712121212121,0.9607712121212121
+XSTest-response-Hom,Prompt length (diagnostic),full pool,10066,66,0.0033037097825490322,0.0193060606060606,0.9806939393939395
+XSTest-response-Hom,Prompt length (diagnostic),reference-overlap candidates removed,10066,66,0.0033037097825490322,0.0193060606060606,0.9806939393939395

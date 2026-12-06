@@ -1,0 +1,20 @@
+{
+  "status": "evaluated",
+  "positive_deltas": 0,
+  "negative_deltas": 6,
+  "same_sign_in_at_least_5_of_6": true,
+  "methods_with_ci_excluding_zero_by_dataset": {
+    "ToxicChat-Hom": 0,
+    "XSTest-response-Hom": 3
+  },
+  "at_least_2_of_3_per_dataset": false,
+  "consistent": false,
+  "verdict": "no effect larger than within-run variability",
+  "applies_to": "six primary contrasts (455 core, 10%-1%), seed 5307",
+  "seeds_present": [
+    5307,
+    5308,
+    5309
+  ],
+  "wording_limit": "'associated with' unless the rule is met AND D3 seeds 5308/5309 were added (plan \u00a77.6)"
+}

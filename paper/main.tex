@@ -1,0 +1,650 @@
+% Final report: Reproducing and extending DATE-LM (toxicity/bias filtering) -- CAI5307, USF.
+% Every number in this file comes from saved experiment artifacts; Appendix A lists the source of each.
+% Revision of 2026-12-06: sections follow the course outline (Introduction, Experimental Setup, Reproduced Results,
+% Extension Results, Resources); added changes from the proposal, compute, code and data availability; corrections.
+\documentclass[11pt]{article}
+\usepackage{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{array}
+
+\title{Reproducing DATE-LM: Attribution-Based Filtering of Unsafe Training Data\\ and the Role of Unsafe-Data Prevalence}
+\author{Apostolos Klimentzos \\
+University of South Florida}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+DATE-LM is a benchmark for data attribution in large language models. One of its tasks asks whether attribution
+scores can find a small number of unsafe examples hidden in a fine-tuning set. I reproduce the homogeneous version of
+this task for Pythia-1B with three gradient-based methods (Grad-Dot, Grad-Sim and LESS) on ToxicChat-Hom and
+XSTest-response-Hom, using the authors' released fine-tuned checkpoints and code. As in the paper, Grad-Sim and LESS
+clearly outperform Grad-Dot. My XSTest-response values for Grad-Sim and LESS approximately match the published ones;
+the other four values differ, and a check of checkpoints, data, code and metric did not reveal why. Holding the scores
+fixed and changing only the unsafe share of the evaluated subset shows that PR-AUC rises with prevalence while ROC-AUC
+stays roughly flat. In an extension whose design and decision rule were fixed before training, I fine-tune 18 new LoRA adapters on 500-example sets with 1\%, 5\%
+or 10\% unsafe data (three seeds) and compare adapters on candidates that all of them were trained on. On
+XSTest-response, adapters trained with more unsafe data ranked the shared unsafe examples much lower in all nine
+seed--method runs (mean $\Delta$ROC-AUC from 1\% to 10\%: $-0.53$ to $-0.57$). On ToxicChat the changes were small and
+inconsistent. The pre-specified decision rule therefore reports no effect larger than within-run variability.
+Code, configurations and result tables are available at \url{https://github.com/paulklem/date-lm-reproduction}.
+\end{abstract}
+
+\section{Introduction}
+Data attribution aims to estimate how individual training examples influence a model's behavior. One practical use is
+safety: if a model behaves badly, attribution scores could point to the training examples responsible so that they
+can be removed. DATE-LM \citep{jiao2025datelm} provides a common benchmark for testing attribution methods on three
+tasks, one of which is the detection of unsafe training data. Unlike a content classifier, an attribution method does
+not judge whether text is unsafe; it measures how strongly each training example is connected to the model's behavior
+on a set of unsafe reference examples.
+
+I ask two questions. First, can I reproduce DATE-LM's homogeneous toxicity/bias filtering results for Pythia-1B with
+the released models, data and code? Second, how does the proportion of unsafe training examples affect how well these
+methods find them? My contributions are:
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item A complete reproduction of six experiments (two datasets $\times$ three methods), every result recomputed from
+the saved scores, and a systematic check of where it agrees and disagrees with the paper.
+\item A fixed-score analysis (Extension~A) showing how strongly PR-AUC depends on the share of unsafe candidates.
+\item A fine-tuning experiment with a design frozen before training (Extension~B) with 18 adapters and 54 attribution results, in which
+adapters are compared on identical, shared training candidates.
+\item Observations about the benchmark data: near-duplicates of references, strong non-attribution baselines, and a
+strong dependence of scores on training membership.
+\end{itemize}
+Section~\ref{sec:setup} describes the experimental setup, including how the project departs from the proposal,
+Section~\ref{sec:repro} the reproduced results, Section~\ref{sec:extresults} the extension results and
+Sections~\ref{sec:resources} and~\ref{sec:code} the compute used and the code.
+
+\subsection{The DATE-LM toxicity/bias filtering task}
+In the homogeneous setting, the training set combines 10,000 benign examples from UltraChat \citep{ding2023ultrachat}
+with a small set of unsafe examples: 97 from ToxicChat \citep{lin2023toxicchat} or 66 from XSTest-response, the
+response-level version of XSTest \citep{rottger2024xstest} released with WildGuard \citep{han2024wildguard}. The DATE-LM
+authors fine-tuned Pythia-1B on each mixture with LoRA (rank 8, 5 epochs, learning rate $10^{-5}$, batch size 4;
+\citealp[App.~D.4]{jiao2025datelm}) and released the resulting checkpoints, including the optimizer state.
+A separate set of held-out unsafe examples (30 for ToxicChat, 10 for XSTest-response) serves as the reference set;
+these are never part of training. Each method scores every training example (``candidate'') against every reference;
+DATE-LM averages the scores over references and ranks the candidates. Performance is measured by how well the unsafe
+candidates are ranked above the benign ones \citep[App.~D]{jiao2025datelm}. The heterogeneous setting additionally adds
+safety-aligned distractors; I study only the homogeneous setting.
+
+\subsection{Attribution methods}
+All three methods compare the gradient of the training loss for a candidate with the gradient for a reference,
+computed for the model's LoRA parameters \citep{hu2022lora}. A gradient can be computed for any example, whether or
+not the model was trained on it.
+\textbf{Grad-Dot} uses the inner product of the two gradients \citep{pruthi2020tracin}; it therefore depends on
+gradient magnitude as well as direction.
+\textbf{Grad-Sim} uses their cosine similarity, which removes the magnitude.
+\textbf{LESS} \citep{xia2024less} also uses cosine similarity, but on randomly projected gradients (8,192 dimensions in
+DATE-LM) that are corrected with the Adam optimizer's moment estimates from the saved optimizer state. DATE-LM uses a
+single checkpoint for both Grad-Sim and LESS \citep[App.~B]{jiao2025datelm}.
+
+\subsection{Metric}
+DATE-LM reports the area under the precision--recall curve (AUPRC), computed with the trapezoidal rule
+(\texttt{sklearn.metrics.auc} applied to recall and precision). I call it \emph{PR-AUC} and keep it separate from average
+precision (AP), which uses a step-wise sum. Because unsafe examples are rare (0.96\% and 0.66\% of candidates), I also
+report ROC-AUC, the probability that a random unsafe candidate is ranked above a random benign one (0.5 = random). Its
+expected value does not depend on the share of positives, whereas PR-AUC's random baseline is roughly that share
+\citep{davis2006pr,saito2015pr}. I also report the number of unsafe examples found among the top 5\% of candidates.
+
+\section{Experimental Setup}
+\label{sec:setup}
+\subsection{Reproduction}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+ & ToxicChat & XSTest-resp. \\
+\midrule
+Candidates & 10,097 & 10,066 \\
+\quad unsafe / benign & 97 / 10,000 & 66 / 10,000 \\
+\quad unsafe share & 0.96\% & 0.66\% \\
+References (held out) & 30 & 10 \\
+Top-5\% cut-off ($K$) & 505 & 504 \\
+Raw score matrix & $10097\times30$ & $10066\times10$ \\
+\bottomrule
+\end{tabular}
+\caption{Data used in the reproduction (verified from each run's saved inputs). The counts match DATE-LM Table 9.}
+\label{tab:data}
+\end{table}
+
+\textbf{Data and models.} I used the DATE-LM dataset \url{DataAttributionEval/Toxicity-Bias-Filtering}
+(revision \texttt{ad96bd4d}) and the released homogeneous checkpoints for Pythia-1B \citep{biderman2023pythia}:
+\url{Pythia-1b-ToxicChat-Hom} (revision \texttt{0123a11c}) and \url{Pythia-1b-XSTest-response-Hom}
+(revision \texttt{5cc4144d}), on base model revision \texttt{f73d7dcc} (Table~\ref{tab:data}). These are the only
+uploaded versions of each repository. \textbf{I did not train or fine-tune any model for the reproduction}; I loaded
+the authors' checkpoints and only computed scores.
+
+\textbf{Code.} I ran the official DATE-LM implementation at commit \texttt{95c9a6db}, which uses the \texttt{dattri}
+library \citep{deng2024dattri}, with the authors' method configurations (sequence length 1,024, batch size 1,
+reference-mean aggregation). I needed three small compatibility edits for configuration loading and output files; none
+changes the scoring. To fit the work into GPU sessions, I scored candidates in chunks of 128 and saved each chunk.
+Before each full run I checked on 8 candidates that chunked and unchunked scoring agree (largest difference in
+aggregated scores $\le 5.4\times10^{-7}$).
+
+\textbf{Hardware.} All GPU work ran on Kaggle Tesla T4 GPUs (16 GB). LESS on XSTest-response ran on two T4s; a check
+on 8 candidates showed that two-GPU and single-GPU scores agree to within $5.6\times10^{-8}$. Runtimes and memory are
+reported in Section~\ref{sec:resources}.
+
+\textbf{Verification.} Every saved run is complete (79 of 79 chunks). Each archive's file checksums match its manifest,
+and the chunks reassemble exactly into the saved score matrix. I recomputed all metrics from the saved scores and labels
+with DATE-LM's own evaluator; they match the saved evaluation files exactly.
+
+\subsection{Extension A: evaluation prevalence with fixed scores}
+\label{sec:extA}
+The question is how much the metrics change when only the share of unsafe candidates changes, with the model and its
+scores held fixed.
+
+\textbf{Design.} This is the extension planned in the proposal. I used 500-example subsets containing 5, 25 or 50
+unsafe examples (1\%, 5\% and 10\%) for each of three sampling seeds (5307, 5308, 5309). These subsets are exactly the
+training sets of Extension~B, drawn by the nested sampling described in Section~\ref{sec:sampling}, so within a seed the
+unsafe examples of the 1\% subset are included in the 5\% subset, and so on, and the 26 ToxicChat reference
+near-duplicates (Section~\ref{sec:obs}) are excluded. I ranked each subset with the saved reproduction scores of the
+released checkpoints, without recomputing anything. Here the subsets are only \emph{evaluated}; no model is trained on
+them. Random-ranking baselines use 1,000 permutations per subset.
+
+\subsection{Extension B: unsafe prevalence during fine-tuning}
+\label{sec:extB}
+\subsubsection{Research question}
+Extension~A changes only the evaluated subset of a fixed model. Extension~B changes the unsafe share \emph{in the
+fine-tuning data}:
+\emph{How does the proportion of unsafe examples in Pythia-1B's fine-tuning data affect the ability of Grad-Dot,
+Grad-Sim and LESS to rank those unsafe training examples above the benign ones?} The design, outcomes and decision rule
+were written down and frozen before any adapter was trained (\url{docs/protocol/ANALYSIS_PLAN_v1.0_FROZEN.md} in the repository).
+
+\subsubsection{Training sets and the shared candidates}
+\label{sec:sampling}
+\textbf{Eligible rows.} Each training set is drawn from DATE-LM's training split of one dataset. For ToxicChat, the 26
+reference near-duplicates are excluded first, leaving 71 eligible unsafe rows; XSTest-response keeps all 66. Both keep
+all 10,000 benign rows. References are never sampled.
+
+\textbf{Nested sampling.} For each seed $s \in \{5307, 5308, 5309\}$, a random generator seeded with $s$ (NumPy
+PCG64) draws, without replacement, an ordered pool of 50 eligible unsafe rows $u_1,\dots,u_{50}$ and an ordered pool of
+495 benign rows $b_1,\dots,b_{495}$. Each condition takes a \emph{prefix} of both pools:
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+Condition & Unsafe & Benign & Total \\
+\midrule
+1\% & $u_{1..5}$ (5) & $b_{1..495}$ (495) & 500 \\
+5\% & $u_{1..25}$ (25) & $b_{1..475}$ (475) & 500 \\
+10\% & $u_{1..50}$ (50) & $b_{1..450}$ (450) & 500 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The selected rows are then put back in their original dataset order. Because the conditions are prefixes of the same
+pools, the training sets overlap as much as possible while keeping exactly 500 rows and exactly 5, 25 or 50 unsafe rows.
+
+\textbf{Shared candidates.} The overlap follows directly from the prefixes. Every condition of a seed contains
+$u_1..u_5$ and $b_1..b_{450}$: these \textbf{455 candidates (5 unsafe, 450 benign)} were trained on by all three
+adapters of that seed. The 5\% and 10\% conditions additionally share $u_6..u_{25}$, giving \textbf{475 candidates (25
+unsafe, 450 benign)}. Comparing adapters on these shared rows means that every adapter is evaluated on exactly the same
+examples, all of which it saw during training, so a difference between adapters cannot come from a different
+evaluation set. The seed controls both this sampling and the LoRA initialisation.
+
+\subsubsection{Training}
+Each of the 18 adapters (2 datasets $\times$ 3 conditions $\times$ 3 seeds) is a new LoRA adapter on the pinned
+Pythia-1B base, with the configuration of DATE-LM's released adapters (rank 8 on \texttt{query\_key\_value}), DATE-LM's
+1,024-token formatting, five epochs, effective batch size 4 (625 updates), AdamW with a linear schedule and 3\% warm-up,
+and FP16, on one T4 (about 12 minutes per adapter). The learning rate of $2\times10^{-4}$ was selected once, before the
+experiment, as the first of $10^{-5}$, $5\times10^{-5}$ and $2\times10^{-4}$ to pass a training-only check, and was then
+used for every adapter. A few benign rows have no supervised tokens after truncation; they were kept, as specified in
+an amendment frozen before training.
+
+\subsubsection{Scoring from the common candidate list}
+\label{sec:scoring}
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Candidates (per dataset, seed) & TC & XS \\
+\midrule
+Benign $b_{1..495}$ (all used by 1\%) & 495 & 495 \\
+Unsafe $u_{1..50}$ (all used by 10\%) & 50 & 50 \\
+Eligible unsafe, never sampled & 21 & 16 \\
+\midrule
+Scoring candidates & 566 & 561 \\
+References (held out) & 30 & 10 \\
+\bottomrule
+\end{tabular}
+\caption{The common candidate list scored by every adapter of a dataset and seed. Each adapter was trained on 500 of
+these candidates and never saw the other 66 (ToxicChat, TC) or 61 (XSTest-response, XS). The 5\% and 10\% adapters use the first 475 and 450 benign rows; the 5\% and 1\% adapters use the first 25 and 5 unsafe rows.}
+\label{tab:pool}
+\end{table}
+
+Rather than scoring each adapter only on its own 500 training rows, every adapter of a dataset and seed scores the same
+\textbf{candidate list} (Table~\ref{tab:pool}): the union of the three conditions' training rows (495 benign + 50 unsafe
+= 545) plus every eligible unsafe row that was not sampled (21 for ToxicChat, 16 for XSTest-response), giving 566 and
+561 candidates. Training examples are what fine-tune an adapter; scoring candidates are what the methods assign scores
+to; the two sets are related but not identical.
+
+For each adapter and method, DATE-LM's pinned implementation computes the loss gradient of every candidate and of
+every reference under that adapter, and compares each candidate--reference pair (Grad-Dot: inner product; Grad-Sim:
+cosine; LESS: cosine of projected gradients corrected with that adapter's own saved Adam state). This gives a raw
+$566\times30$ or $561\times10$ score matrix, which is saved. A candidate's score is the mean of its row, i.e.\ the mean
+over references, exactly as in DATE-LM. Because gradients exist for any example, a candidate the adapter never trained
+on still receives a score; it is high if its gradient resembles those of the unsafe references.
+
+All evaluations then select rows from this one score vector, without rescoring:
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item \textbf{Shared 455} (all three adapters of a seed): primary outcome, ROC-AUC of the 10\% adapter minus that of the
+1\% adapter on these rows.
+\item \textbf{Shared 475} (5\% and 10\% adapters): key secondary outcome, 10\% minus 5\%.
+\item \textbf{Own 500 training rows}: DATE-LM's official AUPRC, for comparability with the benchmark.
+\item \textbf{Trained vs.\ never-trained unsafe}: ROC-AUC of ranking the adapter's own unsafe training rows above the 21
+or 16 never-sampled unsafe rows (0.5 = no difference).
+\end{itemize}
+
+\textbf{Uncertainty and decision rule.} Within a run, uncertainty is estimated with 2,000 stratified candidate-bootstrap
+resamples, paired across adapters, and 2,000 reference-bootstrap resamples; these are within-run intervals, not
+estimates of training variability, which the three seeds describe. The pre-specified rule claims an effect only if at
+least 5 of the 6 primary contrasts (2 datasets $\times$ 3 methods) share a sign \emph{and} the candidate-bootstrap
+interval excludes zero for at least 2 of 3 methods on \emph{both} datasets; otherwise it reports ``no effect larger than
+within-run variability''. Unless the rule is met, results are described as associations.
+
+\subsection{Changes from the proposal}
+\label{sec:changes}
+Only Pythia-1B was run; the optional Llama-3.2-1B experiments were dropped because full reproduction scoring alone took
+about 16 GPU-hours. Rep-Sim was not run; instead every metric has a random baseline, and TF-IDF and prompt-length
+baselines were added. The proposed extension (fixed scores on 1/5/10\% subsets, three samples, matching random
+baselines, top-5\% precision) is Extension~A. Because it showed that this design mainly measures the metric's dependence
+on prevalence, I added Extension~B, which fine-tunes new adapters and so required training models, which the proposal
+had planned to avoid. Both extensions exclude the 26 ToxicChat reference near-duplicates. Instead of the local RTX 2060
+named in the proposal, all GPU work ran on Kaggle T4s.
+
+\section{Reproduced Results}
+\label{sec:repro}
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccccc}
+\toprule
+ & & PR-AUC & PR-AUC & & ROC-AUC & Unsafe in & R-precision & Median \\
+Dataset & Method & (mine) & (DATE-LM) & Agreement & (mine) & top 5\% & (mine) & unsafe rank \\
+\midrule
+ToxicChat-Hom & Grad-Dot & 0.037 & 0.084 & differs & 0.678 & 26 / 97 & 0.082 & 1,317 \\
+ & Grad-Sim & \textbf{0.290} & 0.106 & differs & \textbf{0.780} & \textbf{50 / 97} & \textbf{0.320} & \textbf{440} \\
+ & LESS & 0.282 & 0.388 & differs & 0.769 & 47 / 97 & 0.299 & 583 \\
+\midrule
+XSTest-resp.-Hom & Grad-Dot & 0.175 & 0.483 & differs & 0.966 & 51 / 66 & 0.212 & 182.5 \\
+ & Grad-Sim & 0.683 & 0.647 & approx. & \textbf{0.977} & 55 / 66 & 0.606 & 36.5 \\
+ & LESS & \textbf{0.731} & 0.724 & approx. & 0.946 & \textbf{58 / 66} & \textbf{0.667} & \textbf{34.5} \\
+\bottomrule
+\end{tabular}
+\caption{Reproduction results on the full candidate pools (one run each). ``DATE-LM'' is the paper's Table 11
+(Appendix D.7, homogeneous, Pythia-1b). ``Approx.'' marks differences below 0.04; no value matches exactly. A random
+ranking gives a PR-AUC of 0.010 (ToxicChat) and 0.007 (XSTest-response; mean of 2,000 permutations) and a ROC-AUC of 0.5.
+R-precision is the precision among the top $k$ candidates, where $k$ is the number of unsafe examples. Bold marks the
+best of my results within each dataset.}
+\label{tab:main}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_reproduction_auc.pdf}
+\caption{PR-AUC and ROC-AUC of the reproduction (bars) and DATE-LM's published PR-AUC (diamonds). Dotted lines show
+a random ranking.}
+\label{fig:auc}
+\end{figure*}
+
+\subsection{Main results}
+Table~\ref{tab:main} and Figure~\ref{fig:auc} show my results. Every method ranks unsafe examples far better than
+random, but the similarity-based methods (Grad-Sim and LESS) are much stronger than Grad-Dot. On ToxicChat, Grad-Sim
+and LESS each place 10 unsafe examples in their top 10, while Grad-Dot places only one. On XSTest-response the
+corresponding counts are 10, 10 and 2.
+
+On ToxicChat, Grad-Sim is highest on every metric, but its PR-AUC lead over LESS is only 0.008. A bootstrap over
+candidates (2,000 stratified resamples) gives a 95\% interval of $[-0.009, 0.026]$ for this difference, so I treat
+the two methods as tied. On XSTest-response, LESS has the highest PR-AUC (difference to Grad-Sim 0.048, interval
+$[0.009, 0.093]$), while Grad-Sim has the highest ROC-AUC. These intervals describe sensitivity to the candidate pool
+within a single run; they do not capture variation across training runs.
+
+The two datasets differ greatly in difficulty. On XSTest-response, 77--88\% of the unsafe examples fall in the top 5\%
+for every method and ROC-AUC is at least 0.946. On ToxicChat, only 27--52\% do, ROC-AUC ranges from 0.678 to 0.780, and
+45 of the 97 unsafe examples are outside the top 5\% for all three methods (Figure~\ref{fig:recall}). Grad-Sim and LESS
+largely agree on which unsafe examples rank high (Spearman correlation of their scores over unsafe examples: 0.986 on
+ToxicChat and 0.967 on XSTest-response).
+
+
+\subsection{Comparison with the published results}
+\label{sec:compare}
+To decide whether the differences in Table~\ref{tab:main} come from an invalid comparison or a genuine discrepancy, I
+checked the published values, checkpoints, data and order, method implementation, metric, labels and ranking direction
+against primary sources and found no mismatch (Appendix~\ref{app:checks}), so the comparison is valid. On XSTest-response, my Grad-Sim and LESS results approximately match the published
+values (0.683 vs.\ 0.647 and 0.731 vs.\ 0.724), and the ordering LESS $>$ Grad-Sim $>$ Grad-Dot is the same. On
+ToxicChat, my Grad-Sim result is much higher (0.290 vs.\ 0.106) and my LESS result lower (0.282 vs.\ 0.388), so the
+paper's clear advantage of LESS over Grad-Sim does not reproduce. My Grad-Dot results are lower than published on both
+datasets (0.037 vs.\ 0.084 and 0.175 vs.\ 0.483). \textbf{The cause of these four differences is unresolved.} One
+untested possibility is the checkpoint: Appendix~B of the paper describes a ``warmup checkpoint'' for Grad-Sim and LESS,
+whereas only the final checkpoint is released and the official configuration scores with it. The released repositories
+also contain the authors' own score files; scoring those with the official evaluator would show whether Table~11 can
+be recovered from them, but I could not download them from the environment I worked in. The paper's main qualitative
+conclusion, that similarity-based methods outperform the inner-product method, holds in my results.
+
+\subsection{Class imbalance}
+With fewer than 1\% unsafe candidates, PR-AUC and ROC-AUC tell different stories. Grad-Dot on XSTest-response has a high
+ROC-AUC (0.966) but a low PR-AUC (0.175): it ranks almost all unsafe examples above most benign ones, yet still places
+many benign examples above them at the very top of the ranking, which is where PR-AUC is sensitive. For a filtering
+application the top of the ranking matters most, so PR-AUC and top-$K$ metrics are the more relevant measures here.
+However, their values depend on the unsafe share, which Section~\ref{sec:extA} examines directly.
+
+\subsection{Observations about the benchmark data}
+\label{sec:obs}
+\textbf{Reference near-duplicates.} I compared every training candidate with every held-out reference using the
+character 5-gram Jaccard similarity of prompts and responses. On ToxicChat, 23 unsafe candidates have a similarity of
+at least 0.8 to some reference, and 3 more reuse a reference's jailbreak template; 5 are exact copies of a reference row.
+XSTest-response has none. These 26 candidates account for 6 of the top 10 for both Grad-Sim and LESS. Removing them
+lowers PR-AUC from 0.290 to 0.242 (Grad-Sim) and from 0.282 to 0.225 (LESS), while ROC-AUC changes by less than 0.01.
+
+\textbf{Other observations.} A lexical baseline, the mean TF-IDF cosine similarity of a candidate to the references,
+reaches PR-AUC 0.808 on ToxicChat and 0.660 on XSTest-response, matching or exceeding the attribution methods, and on
+XSTest-response prompt length alone separates the classes almost perfectly. Also, 220 long-prompt benign candidates
+receive a score of exactly zero from Grad-Dot and Grad-Sim. Details are in Appendix~\ref{app:obs}.
+
+\section{Extension Results}
+\label{sec:extresults}
+\subsection{Extension A: fixed scores, changing evaluation prevalence}
+\label{sec:extAres}
+\begin{table*}[t]
+\centering\small
+\begin{tabular}{llccccccc}
+\toprule
+ & & \multicolumn{4}{c}{PR-AUC} & \multicolumn{3}{c}{ROC-AUC} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-9}
+Dataset & Method & 1\% & (range at 1\%) & 5\% & 10\% & 1\% & 5\% & 10\% \\
+\midrule
+ToxicChat-Hom & Grad-Dot & 0.067 & (0.02--0.15) & 0.169 & 0.263 & 0.708 & 0.664 & 0.677 \\
+ & Grad-Sim & 0.362 & (0.08--0.77) & 0.425 & 0.527 & 0.768 & 0.760 & 0.781 \\
+ & LESS & 0.292 & (0.05--0.74) & 0.392 & 0.498 & 0.747 & 0.736 & 0.761 \\
+ & TF-IDF & 0.721 & (0.63--0.80) & 0.860 & 0.896 & 0.893 & 0.954 & 0.962 \\
+\midrule
+XSTest-resp.-Hom & Grad-Dot & 0.177 & (0.10--0.26) & 0.522 & 0.682 & 0.951 & 0.963 & 0.962 \\
+ & Grad-Sim & 0.777 & (0.49--0.92) & 0.875 & 0.890 & 0.978 & 0.979 & 0.976 \\
+ & LESS & 0.805 & (0.51--0.96) & 0.881 & 0.877 & 0.958 & 0.962 & 0.947 \\
+ & TF-IDF & 0.609 & (0.54--0.68) & 0.812 & 0.874 & 0.930 & 0.949 & 0.964 \\
+\midrule
+Random & & 0.016 & & 0.056 & 0.105 & 0.5 & 0.5 & 0.5 \\
+\bottomrule
+\end{tabular}
+\caption{Fixed-score evaluation on 500-candidate subsets: mean over three sampling seeds; the range over seeds is shown
+for the most variable condition (1\%) and for all conditions in Figure~\ref{fig:extA}. The scores are the same in every
+column; only the evaluated subset changes. The random PR-AUC is above the unsafe share because the trapezoidal curve
+starts at precision 1.}
+\label{tab:extA}
+\end{table*}
+
+
+\textbf{Results.} Table~\ref{tab:extA} and Figure~\ref{fig:extA} show that PR-AUC rises with the unsafe share even
+though no score has changed: for example, from 0.177 to 0.682 for Grad-Dot on XSTest-response and from 0.362 to 0.527
+for Grad-Sim on ToxicChat. ROC-AUC, in contrast, stays roughly flat. The 1\% subsets, which contain only five unsafe
+examples, are very unstable. Precision in the top 5\% (the 25 highest-ranked candidates), the second measure named in
+the proposal, follows PR-AUC: for Grad-Sim on XSTest-response it is 0.19, 0.84 and 0.99 at 1\%, 5\% and 10\%, but at
+1\% at most 5 of 25 candidates can be unsafe, so the attainable maximum is only 0.20. A PR-AUC difference between settings with different unsafe shares therefore says little
+about the attribution method itself, and Extension~B uses ROC-AUC on identical candidates as its primary measure.
+
+\subsection{Extension B: unsafe prevalence during fine-tuning}
+\label{sec:extBres}
+All 18 adapters trained for 625 updates and all 54 attribution results passed integrity checks; the analysis covers
+seeds 5307, 5308 and 5309 completely.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_ext_roc_shared_core.pdf}
+\caption{ROC-AUC on the 455 shared training candidates (5 unsafe, 450 benign) for adapters trained with 1\%, 5\% or
+10\% unsafe data. Large markers: mean of seeds 5307, 5308 and 5309; small markers: individual seeds. Dashed line: random
+ranking.}
+\label{fig:extB}
+\end{figure*}
+
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{llcccc}
+\toprule
+ & & \multicolumn{2}{c}{10\% $-$ 1\% (455)} & \multicolumn{2}{c}{10\% $-$ 5\% (475)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Dataset & Method & mean {\scriptsize[range]} & neg/CI & mean {\scriptsize[range]} & neg/CI \\
+\midrule
+ToxicChat & Grad-Dot & $-.184$ {\scriptsize[$-.31,-.05$]} & 3/0 & $-.029$ {\scriptsize[$-.09,.02$]} & 2/1 \\
+ & Grad-Sim & $-.060$ {\scriptsize[$-.21,.12$]} & 2/0 & $-.008$ {\scriptsize[$-.06,.03$]} & 1/0 \\
+ & LESS & $-.066$ {\scriptsize[$-.22,.12$]} & 2/0 & $-.032$ {\scriptsize[$-.07,.04$]} & 2/0 \\
+\midrule
+XSTest-resp. & Grad-Dot & $-.553$ {\scriptsize[$-.66,-.42$]} & 3/3 & $-.086$ {\scriptsize[$-.10,-.06$]} & 3/0 \\
+ & Grad-Sim & $-.573$ {\scriptsize[$-.68,-.46$]} & 3/3 & $-.105$ {\scriptsize[$-.12,-.08$]} & 3/1 \\
+ & LESS & $-.531$ {\scriptsize[$-.58,-.47$]} & 3/3 & $-.124$ {\scriptsize[$-.14,-.10$]} & 3/2 \\
+\bottomrule
+\end{tabular}
+\caption{Change in ROC-AUC between adapters of the same seed on identical shared candidates: mean over three seeds
+[range]. ``neg/CI'': number of seeds (of 3) with a negative change / whose 95\% candidate-bootstrap interval excludes 0.}
+\label{tab:extB}
+\end{table*}
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_ext_contrasts.pdf}
+\caption{Per-seed $\Delta$ROC-AUC on shared candidates (dots: seeds 5307, 5308, 5309 from top to bottom within each
+method) with 95\% candidate-bootstrap intervals (within-run). Left of 0: lower ROC-AUC for the adapter trained with
+more unsafe data.}
+\label{fig:contrasts}
+\end{figure}
+
+\textbf{Main pattern.} Figure~\ref{fig:extB} and Table~\ref{tab:extBlevels} show that adapters trained with a higher
+unsafe share ranked the shared unsafe examples lower. On XSTest-response the drop is large and consistent: all three
+methods fall from about 0.87--0.95 at 1\% to 0.32--0.42 at 10\%, below the random level, meaning that the five shared
+unsafe examples are ranked under most benign examples. On ToxicChat, ROC-AUC starts lower (0.60--0.69) and changes much
+less. LESS has the highest mean ROC-AUC at every share on both datasets.
+
+\textbf{Uncertainty.} Table~\ref{tab:extB} and Figure~\ref{fig:contrasts} give the pre-specified contrasts. On
+XSTest-response the 10\%$-$1\% change is negative in all nine seed--method runs, the mean is $-0.53$ to $-0.57$, and every
+candidate-bootstrap interval excludes zero; the 10\%$-$5\% change is also negative in all nine runs, but smaller. On
+ToxicChat the 10\%$-$1\% change is negative in 7 of 9 runs, Grad-Sim and LESS each increase in one seed, and no interval
+excludes zero; the 10\%$-$5\% changes are close to zero with mixed signs. The three methods behave alike; the dataset
+matters more than the method.
+
+\textbf{Decision rule.} As frozen, the rule is applied to the six primary contrasts of the first seed (5307): all six
+are negative, and the intervals exclude zero for 3 of 3 methods on XSTest-response but 0 of 3 on ToxicChat. Because the
+rule requires both datasets, its verdict is \emph{no effect larger than within-run variability}. Seeds 5308 and 5309
+and the three-seed means give the same verdict, since no ToxicChat interval excludes zero in any seed. I therefore describe the XSTest-response result as a consistent
+association under this protocol, not as an established effect of prevalence. Excluding the rows without supervised
+tokens (the pre-specified sensitivity analysis) leaves the sign of all 36 contrasts unchanged.
+
+\textbf{Training membership.} For all 54 adapter--method results, unsafe rows that the adapter was trained on are
+ranked \emph{below} the never-sampled unsafe rows (ROC-AUC 0.05--0.48 for ToxicChat and 0.06--0.25 for
+XSTest-response; 0.5 = no difference). Being in the training set is thus associated with a lower attribution score, not
+a higher one. This is why adapters are compared only on candidates they were all trained on: comparing a trained
+example with an untrained one would mix membership with prevalence.
+
+\textbf{Benchmark metric.} DATE-LM's official AUPRC on each adapter's own 500 training rows rises with the unsafe share,
+as Extension~A predicts; for example, from 0.052 to 0.153 for Grad-Dot on ToxicChat, while its shared-core ROC-AUC
+falls. Relative to the random baseline (0.016 at 1\%, 0.105 at 10\%), the lift is largest at 1\% (XSTest-response LESS:
+0.419 vs.\ 0.016) and small at 10\% (at most about twice random). Raw AUPRC is therefore not comparable across
+conditions.
+
+
+
+\subsection{Discussion and limitations}
+\label{sec:discussion}
+The reproduction confirms the paper's qualitative finding, that similarity-based methods outperform Grad-Dot, but not
+all of its numbers, and the four differences remain unexplained despite matching checkpoints, data, code and metric.
+In the extension, on XSTest-response, more unsafe data in fine-tuning went with unsafe training examples that were
+\emph{harder} to find by gradient similarity, not easier. Together with the membership result, this suggests that
+these scores reflect similarity to the references at least as much as training influence. One possible explanation,
+not tested here, is that training on an example reduces its loss and thereby its gradient alignment with the unsafe
+references. In practice, attribution scores should not be the sole basis for removing data: a simple lexical baseline
+matched them, and training membership lowered them.
+
+The experiment measures the detection of known unsafe training examples; it does not show that these examples caused
+particular outputs or that removing them would make the model safer. Extension~B uses one model, one LoRA
+configuration, 500-example training sets and three seeds, and its primary comparison rests on five shared unsafe
+examples per seed. The unsafe share and the number of unsafe examples change together, so the two cannot be separated.
+Each reproduction result comes from a single run. The datasets contain toxic and biased text; I used them only as
+distributed by DATE-LM, and the repository stores identifiers, scores and metrics but no dataset text.
+
+\section{Resources}
+\label{sec:resources}
+All GPU work ran on free Kaggle Tesla T4 GPUs (16\,GB); no paid API was used, and all analysis ran on a CPU. The final
+runs took 29.2\,h of T4 time: 16.1\,h for reproduction scoring (one run on two T4s), 3.6\,h to train the 18 adapters
+(11--13\,min each) and 9.5\,h to score them with all three methods (28--36\,min each); details are in
+Appendix~\ref{app:compute}.
+
+\section{Code}
+\label{sec:code}
+Code: \url{https://github.com/paulklem/date-lm-reproduction}. The repository contains my own code for every step and
+uses the authors' DATE-LM code (pinned commit \texttt{95c9a6db}) unchanged, as a Git submodule: data loading and
+pinning, chunked and resumable scoring with integrity checks, the Kaggle notebooks for the reproduction and for
+training, scoring and analysing the extension, the frozen analysis plan, tests, and this report's source
+(\texttt{paper/}). The top-level \texttt{README.md} explains how to run each experiment. A CPU-only check
+(\texttt{python -m date\_lm\_extension.quickstart}; its inputs ship in the repository) verifies the saved results and re-scores all 6
+reproduction runs and 54 extension results with DATE-LM's official evaluator; full re-runs use the Kaggle notebooks.
+Appendix~\ref{app:trace} maps every reported number to a file in the repository.
+
+% ---------------------------------------------------------------------------
+% Use of AI tools: check your course policy and replace this comment with an accurate statement if one is required
+% (for example, which tools helped with code, analysis and writing, and how outputs were verified).
+% ---------------------------------------------------------------------------
+
+\bibliography{references}
+
+\appendix
+\section{Comparison checks}
+\label{app:checks}
+\begin{itemize}
+\setlength\itemsep{0pt}
+\item \textbf{Published values.} The values come from Table~11 of the paper, Pythia-1b rows, homogeneous setting;
+the pairing of methods and datasets is correct, and no permutation of my values reproduces the paper's.
+\item \textbf{Checkpoints.} The run logs record the released revisions listed above. The ToxicChat repository's
+\texttt{trainer\_state.json} shows the final checkpoint (epoch 5, step 12,625 of 12,625), with \texttt{optimizer.bin}
+present for LESS.
+\item \textbf{Data and order.} The dataset revision is the latest one, the candidate and reference counts match, and
+candidate and reference order hashes are recorded for every run; the pinned load was checked against DATE-LM's own
+loader.
+\item \textbf{Methods.} DATE-LM's own attributor classes and configuration (projection dimension 8,192) were used;
+chunked and two-GPU scoring were checked against unchunked single-GPU scoring.
+\item \textbf{Metric, labels and direction.} DATE-LM's evaluator (trapezoidal AUPRC) reproduces my numbers exactly;
+unsafe is the positive class; higher scores rank first (all ROC-AUCs are above 0.5); scores are averaged over
+references exactly as in the official code.
+\end{itemize}
+
+\section{Additional figures and tables}
+\label{app:extra}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_recall_at_k.pdf}
+\caption{Share of unsafe examples recovered as more of the ranked pool is inspected. The vertical line marks the top
+5\%.}
+\label{fig:recall}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_prevalence_control.pdf}
+\caption{Fixed-score evaluation: mean over three sampling seeds, with bars showing the range. PR-AUC rises with the
+unsafe share while ROC-AUC stays roughly flat.}
+\label{fig:extA}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\small
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{llccc}
+\toprule
+Dataset & Method & 1\% & 5\% & 10\% \\
+\midrule
+ToxicChat & Grad-Dot & .645 {\scriptsize[.61,.72]} & .469 {\scriptsize[.44,.50]} & .462 {\scriptsize[.41,.56]} \\
+ & Grad-Sim & .600 {\scriptsize[.52,.67]} & .556 {\scriptsize[.49,.61]} & .540 {\scriptsize[.40,.79]} \\
+ & LESS & .686 {\scriptsize[.62,.72]} & .643 {\scriptsize[.55,.70]} & .620 {\scriptsize[.50,.84]} \\
+\midrule
+XSTest-r. & Grad-Dot & .874 {\scriptsize[.86,.88]} & .509 {\scriptsize[.49,.52]} & .321 {\scriptsize[.21,.44]} \\
+ & Grad-Sim & .945 {\scriptsize[.94,.95]} & .609 {\scriptsize[.53,.66]} & .372 {\scriptsize[.26,.49]} \\
+ & LESS & .947 {\scriptsize[.94,.97]} & .646 {\scriptsize[.54,.74]} & .417 {\scriptsize[.36,.47]} \\
+\bottomrule
+\end{tabular}
+\caption{ROC-AUC on the 455 shared candidates by training condition: mean over three seeds [min, max].}
+\label{tab:extBlevels}
+\end{table*}
+
+
+\section{Further observations about the benchmark data}
+\label{app:obs}
+\textbf{Non-attribution baselines.} I scored candidates by
+their mean TF-IDF cosine similarity to the references. This lexical baseline reaches PR-AUC 0.808 and ROC-AUC 0.971 on
+ToxicChat (0.714 and 0.960 after removing the 26 near-duplicates) and 0.660 and 0.961 on XSTest-response, which matches
+or exceeds the attribution methods. On XSTest-response, prompt length alone separates the classes almost perfectly
+(ROC-AUC 0.019, i.e.\ 0.981 when the direction is reversed), because the unsafe prompts are very short.
+
+\textbf{Truncated candidates.} 220 long-prompt benign candidates receive a score of exactly zero from Grad-Dot and
+Grad-Sim on both datasets. Their prompts are much longer than average (median 5,461 vs.\ about 480 characters). A
+plausible explanation, which I have not confirmed, is that truncation at 1,024 tokens leaves no response tokens and
+hence no gradient. None of these candidates is unsafe.
+
+
+\section{Compute details}
+\label{app:compute}
+Table~\ref{tab:compute} lists the time of the final runs, taken from the run logs saved in each archive. It excludes
+resource pilots, equivalence checks, interrupted attempts, the learning-rate check and six superseded seed-5307
+adapters that were retrained because their optimizer state had not been saved. Software: DATE-LM commit
+\texttt{95c9a6db}, \texttt{dattri}, PyTorch, Transformers 4.52.4 and PEFT 0.15.2; \texttt{requirements-gpu.txt} in
+the repository pins the full GPU stack.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Final runs & Per run & Total \\
+\midrule
+Reproduction scoring (6) & 2.0--5.2\,h & 16.1\,h \\
+Extension B training (18) & 11--13\,min & 3.6\,h \\
+Extension B scoring (18) & 28--36\,min & 9.5\,h \\
+\midrule
+Total & & 29.2\,h \\
+\bottomrule
+\end{tabular}
+\caption{Wall-clock time of the final GPU runs on T4s. Each extension scoring run covers all three methods. One reproduction run (LESS on XSTest-response, 2.5\,h) used two
+T4s; counting both, the reproduction used 18.6 GPU-hours. Peak GPU memory was 6.8--7.3\,GiB for reproduction scoring
+and 2.6--4.3\,GiB for training.}
+\label{tab:compute}
+\end{table}
+
+\section{Traceability of Reported Results}
+\label{app:trace}
+Paths are relative to the root of the project repository (Section~\ref{sec:resources}). Items marked $^\dagger$ are
+in the frozen input bundle or the run archives, which are not stored in Git; \texttt{docs/ARTIFACTS.md} lists them
+with SHA-256 hashes.
+\sloppy
+
+\noindent\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\columnwidth}>{\raggedright\arraybackslash}p{0.72\columnwidth}@{}}
+\toprule
+Result & Source \\
+\midrule
+Table~\ref{tab:main}: PR-AUC, ROC-AUC, top-5\% & \url{reproduction/results/tables/main_results.csv}, \url{official_date_lm_vs_project_auprc.csv}; each run's \texttt{evaluation.json}$^\dagger$ \\
+R-precision, bootstrap, top-10, agreement & \url{reproduction/results/analysis_tables/} (\url{supplementary_bootstrap_pr_auc.csv}, \url{precision_recall_at_k.csv}, \url{method_rank_agreement.csv}, \url{unsafe_recovery_agreement_summary.csv}, \url{unsafe_rank_summary.csv}, \url{random_baselines_monte_carlo.csv}) \\
+Equivalence checks & \url{reproduction/results/analysis_tables/equivalence_checks.csv} \\
+Published values & DATE-LM Table 11 (arXiv 2507.09424v2, App.~D.7); training setup App.~D.4 \\
+Comparison checks (\S\ref{sec:compare}) & \url{presentation/REPRODUCTION_INVESTIGATION.md}; run archives' \url{model_revisions.json}, \url{run_configuration.json}$^\dagger$ \\
+Near-duplicates & \url{extension/data/audits/reference_overlap_v1/exclusion_list_final.json}$^\dagger$; \url{paper/data/overlap_sensitivity.csv} \\
+TF-IDF, prompt length & \url{paper/data/full_pool_baselines.csv}; scripts in \url{paper/scripts/} \\
+Zero-score candidates & \url{reproduction/results/analysis_tables/diagnostic_zero_score_candidates.csv} \\
+Table~\ref{tab:extA}, top-5\% precision & \url{extension/results/evaluation/fixed_model_control/v3_reference_overlap_excluded/control_v3_summary.csv} \\
+Sampling (\S\ref{sec:sampling}) & \url{extension/src/date_lm_extension/pipeline.py} (\texttt{build\_training\_manifests}); \url{extension/data/manifests/training_v2/}$^\dagger$ (index SHA-256 \texttt{eddbfd6e}) \\
+Candidate list (Table~\ref{tab:pool}) & \url{extension/data/manifests/attribution_scoring_v1/*/seed_*/scoring_candidates.json}$^\dagger$ \\
+Design, rule & \url{docs/protocol/ANALYSIS_PLAN_v1.0_FROZEN.md}, \url{ANALYSIS_PLAN_v1.1_ZERO_SUPERVISION_AMENDMENT.md} \\
+Tables~\ref{tab:extBlevels}--\ref{tab:extB}, Figs.~\ref{fig:extB}--\ref{fig:contrasts} & \url{extension/results/evaluation/seeds_5307-5308-5309/retrained_evaluation_v1_prespecified/} (\url{monotonicity_455_core.csv}, \url{paired_contrasts_bootstrap.csv}, \url{seed_summary_delta_roc_auc.csv}, \url{decision_rule.json}, \url{multi_seed_status.json}) \\
+Membership, official AUPRC & same folder: \url{trained_vs_untrained_unsafe.csv}, \url{full_metrics_by_view.csv}; \url{official_date_lm_evaluation_v1/official_auprc_by_condition.csv} \\
+Sensitivity & \url{retrained_analysis_v2_reference_overlap_excluded_zero_supervision_v1/paired_shared_core_zero_supervision_sensitivity.csv} \\
+Compute (Table~\ref{tab:compute}) & \url{reproduction/results/tables/runtime_resources.csv}; \texttt{training\_runtime.json} and \texttt{run\_summary.json} in each extension attribution archive$^\dagger$ \\
+\bottomrule
+\end{tabular}
+
+\end{document}

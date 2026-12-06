@@ -1,0 +1,17 @@
+{
+  "evaluator": {
+    "official_root": "C:\\Users\\paulk\\OneDrive\\School\\USF Current\\CAI5307 NLP\\Final Project\\DATE-LM-Final-Project\\DATE-LM",
+    "commit": "95c9a6db8edd4e450b3e9fe018413bbc4f50bb45",
+    "file": "evaluation/evaluate_application.py",
+    "git_blob": "005bea0b42bf6f0bb057e15845de57579fbfb0c8",
+    "file_sha256": "73f034ad1d6d6827839b0972de26805477ebf4b5568f16c02633f94ad5687b57"
+  },
+  "cli_dispatch_with_documented_task_Toxicity_Bias_prints": "",
+  "upstream_issues": [
+    "__main__ does not forward --score_path into the config",
+    "evaluate_application passes config.task ('Toxicity/Bias') to a dispatcher keyed by subset names, so the documented CLI prints nothing; the adapter passes the subset name"
+  ],
+  "data_source": "frozen copy of the HF train split at the pinned dataset revision (replaces get_dataset's Hub download)",
+  "n_rows": 54,
+  "max_abs_diff_vs_frozen": 0.0
+}

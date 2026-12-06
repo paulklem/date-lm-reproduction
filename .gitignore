@@ -36,6 +36,7 @@ wandb/
 *.ckpt
 *.gguf
 *.zip
+!artifacts/date-lm-reproduction-artifacts.zip
 *.npz
 
 # Frozen inputs: downloaded separately (docs/ARTIFACTS.md); only the README is tracked

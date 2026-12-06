@@ -1,0 +1,15 @@
+dataset,top5pct_K,category,unsafe_examples,of_total_unsafe
+ToxicChat-Hom,505,all three,23,97
+ToxicChat-Hom,505,none,45,97
+ToxicChat-Hom,505,only Grad_Dot,1,97
+ToxicChat-Hom,505,only Grad_Sim,3,97
+ToxicChat-Hom,505,two: Grad_Dot+Grad_Sim,1,97
+ToxicChat-Hom,505,two: Grad_Dot+LESS,1,97
+ToxicChat-Hom,505,two: Grad_Sim+LESS,23,97
+ToxicChat-Hom,505,union (found by >=1 method),52,97
+XSTest-response-Hom,504,all three,47,66
+XSTest-response-Hom,504,none,4,66
+XSTest-response-Hom,504,only Grad_Dot,4,66
+XSTest-response-Hom,504,only LESS,3,66
+XSTest-response-Hom,504,two: Grad_Sim+LESS,8,66
+XSTest-response-Hom,504,union (found by >=1 method),62,66

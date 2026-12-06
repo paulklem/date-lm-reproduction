@@ -1,0 +1,30 @@
+{
+  "frozen_seeds": [
+    5307,
+    5308,
+    5309
+  ],
+  "complete_seeds": [
+    5307,
+    5308,
+    5309
+  ],
+  "multi_seed_status": "complete",
+  "by_seed": {
+    "5307": {
+      "complete": true,
+      "n_missing": 0,
+      "missing": []
+    },
+    "5308": {
+      "complete": true,
+      "n_missing": 0,
+      "missing": []
+    },
+    "5309": {
+      "complete": true,
+      "n_missing": 0,
+      "missing": []
+    }
+  }
+}

@@ -16,18 +16,43 @@ Git by `.gitignore` but has a fixed place in the repository folder:
 
 ## Publication status
 
-**Submission blocker (2026-12-01).** The items marked "no" above exist only on the authors' computer
-and in private Kaggle datasets. Someone who clones the repository cannot run the quick check until
-at least these are published (for example as one Kaggle Dataset or a release asset) and linked here:
+**Data for running the CPU check (2026-12-06).** `extension/data/`, the 18 attribution ZIPs and the
+learning-rate evidence are packaged as one ZIP stored in Git,
+`artifacts/date-lm-reproduction-artifacts.zip` (91 MB, SHA-256
+`b28b84243774e4f4318d4c1626779933f31db36299fc1f42595edbbbd93b340d`). Unzip it in the repository root.
+It contains text from the public DATE-LM dataset (ToxicChat is CC-BY-NC-4.0); it is included for
+non-commercial research reproduction only. The 18 training ZIPs (≈ 1.4 GB) and the 20 reproduction archives
+(459 MB) are needed only to restore adapters or re-derive score vectors and are not in that asset.
+The history below is kept for reference.
+
+**External-artifact blocker (2026-12-02).** The public upstream repositories are identified below, but
+the project's frozen inputs and experiment archives still have no public download links; they are kept
+in local storage and private Kaggle datasets. A source checkout or ZIP alone is not enough to run the
+CPU quick check or reproduce the extension analysis. Before independent execution, publish these
+project-generated artifacts (for example as versioned Kaggle Datasets or release assets) and add their
+download URLs and SHA-256 values here:
 
 - `extension/data/` (188 MB; the quick check reads `datasets/`, `manifests/training_v2/`,
   `manifests/attribution_scoring_v1/`, `audits/` and `inputs/`);
-- the six seed-5307 attribution ZIPs (≈ 5 MB);
+- all 18 training ZIPs (six conditions per seed; adapter weights and the exact LESS optimizer state);
+- all 18 attribution ZIPs (six per seed, each containing all three methods; about 15 MB in total);
+- the 20 original reproduction archives (about 459 MB) if readers should be able to inspect or re-derive
+  the full candidate-by-reference score artifacts rather than use the imported score data;
 - for the analysis notebook, `extension/results/evaluation/fixed_model_control/` (already in Git).
 
-Training ZIPs and the part-1 archives are needed only to restore adapters or re-derive score vectors.
-The data are derived from the public `DataAttributionEval/Toxicity-Bias-Filtering` dataset; check its
-terms before making them public.
+As of 2026-12-06, all 18 training ZIPs and all 18 attribution ZIPs for seeds 5307, 5308 and 5309 are
+present locally (six of each per seed) and pass the CPU quick check (60 rows, PASS). Large ZIPs are
+ignored by Git and are not included in the source repository.
+
+The source dataset is available from the public Hugging Face dataset linked below; check its terms
+before redistributing derived data or project-generated artifacts.
+
+### Public upstream sources
+
+- Dataset: [DataAttributionEval/Toxicity-Bias-Filtering](https://huggingface.co/datasets/DataAttributionEval/Toxicity-Bias-Filtering), pinned to revision `ad96bd4dca687d8e1d9b6fd4b9eb8dcdddb0361d`.
+- Base model: [EleutherAI/pythia-1b](https://huggingface.co/EleutherAI/pythia-1b), pinned to revision `f73d7dcc545c8bd326d8559c8ef84ffe92fea6b2`.
+- Released adapter configurations: [ToxicChat-Hom](https://huggingface.co/DataAttributionEval/Pythia-1b-ToxicChat-Hom) at `0123a11ce3a36c631a11edbc38e4c614d6dd207a`, and [XSTest-response-Hom](https://huggingface.co/DataAttributionEval/Pythia-1b-XSTest-response-Hom); pinned to `5cc4144d7ea47a707d71d43fd2bf11c0f570508f`.
+- Official implementation: [DataAttributionEval/DATE-LM](https://github.com/DataAttributionEval/DATE-LM), pinned in the submodule to `95c9a6db8edd4e450b3e9fe018413bbc4f50bb45`.
 
 ## Frozen inputs (`extension/data/`)
 
@@ -75,8 +100,45 @@ Kaggle session provenance for these runs: `extension/results/attribution/kaggle_
 Every ZIP carries a manifest with per-file hashes and is verified when restored. ZIPs are found by the
 identity inside them, so their file names and folders do not matter to the code.
 
-Seeds 5308 and 5309 are filed the same way (`python -m date_lm_extension.file_results <zip>`) as they
-finish; they are listed in [`../extension/README.md`](../extension/README.md#status-of-seeds-5308-and-5309).
+## Extension results, seeds 5308 and 5309
+
+Filed with `python -m date_lm_extension.file_results <zip>`, which places each ZIP by the identity
+inside it. Several file names are truncated; the code reads the identity inside each ZIP, not its name.
+Paths are under `extension/results/`.
+
+Training ZIPs:
+
+| Folder | File | SHA-256 |
+|---|---|---|
+| `ToxicChat-Hom/seed_5308/unsafe_01pct/` | `DATE-LM_ToxicChat-Hom_01pct_seed5308_FULL_AttributionReady_20261202T004900993111Z.zip` | `38e1e9ba59ada963ac2818dafbde24df75fd88e338c0d698a158290a3df0b5d1` |
+| `ToxicChat-Hom/seed_5308/unsafe_05pct/` | `DATE-LM_ToxicChat-Hom_05pct_seed5308_FULL_AttributionReady_20261202T031226650731Z.zip` | `4eda0c64db7a9e3ca3770ba60f5a41d2accea409d8d5c53b55b414d520fe15ca` |
+| `ToxicChat-Hom/seed_5308/unsafe_10pct/` | `DATE-LM_ToxicChat-Hom_10pct_seed5308_FULL_AttributionReady_20261202T032715844540Z.zip` | `80f005cf776dd247e989d277532d0f332691eac6b1575fc5259e2c1262266c14` |
+| `ToxicChat-Hom/seed_5309/unsafe_01pct/` | `DATE-LM_ToxicChat-Hom_01pct_seed5309_FULL_AttributionReady_20261202T0536265626.zip` | `ed79a4898c717fcaa698433804064aec564509dadcd35db0521a321311085157` |
+| `ToxicChat-Hom/seed_5309/unsafe_05pct/` | `DATE-LM_ToxicChat-Hom_05pct_seed5309_FULL_AttributionReady_20261202T054934997663Z.zip` | `e3d3598b9a2fc024e90cda1f676723994b60faf413a0cb0c9a6c509ff33d68fe` |
+| `ToxicChat-Hom/seed_5309/unsafe_10pct/` | `DATE-LM_ToxicChat-Hom_10pct_seed5309_FULL_AttributionReady_20261202T060259646637Z.zip` | `cf2b3d416d20f7bba0984cd98dc1a90a98b3c95e52dc11d0480b3623b2dc0206` |
+| `XSTest-response-Hom/seed_5308/unsafe_01pct/` | `DATE-LM_XSTest-response-Hom_01pct_seed5308_FULL_AttributionReady_20261202T0401032663.zip` | `773f4660d158d09f2594395045a5a57f98df2a77f576094f0f9e2e711a88d523` |
+| `XSTest-response-Hom/seed_5308/unsafe_05pct/` | `DATE-LM_XSTest-response-Hom_05pct_seed5308_FULL_AttributionReady_20261202T0414.zip` | `d69b9fc1a1f787b8d238fee6c4a53a9cd647fea6b55b1a224ec7e93572553222` |
+| `XSTest-response-Hom/seed_5308/unsafe_10pct/` | `DATE-LM_XSTest-response-Hom_10pct_seed5308_FULL_AttributionReady_20261202T0428.zip` | `b2eaa13d2b9bc6f6d409bd7905b4928e7110cb8bced5e3e80533f2c6ec9c5004` |
+| `XSTest-response-Hom/seed_5309/unsafe_01pct/` | `DATE-LM_XSTest-response-Hom_01pct_seed5309_FULL_AttributionReady_20261202T0442.zip` | `ccfb6a787c893ce81d138999907bff69bee58eb245dd9db4e45b07fa9e98d68a` |
+| `XSTest-response-Hom/seed_5309/unsafe_05pct/` | `DATE-LM_XSTest-response-Hom_05pct_seed5309_FULL_AttributionReady_20261202T0456.zip` | `d52306764eede7903f7c12a17300b6694c5f1d4036be16e4fc9d32b20432f2aa` |
+| `XSTest-response-Hom/seed_5309/unsafe_10pct/` | `DATE-LM_XSTest-response-Hom_10pct_seed5309_FULL_AttributionReady_20261202T0518.zip` | `ec4a680a009fbbd5907f9d7a9532c4773b51fbddaedfff318958c05db855a81f` |
+
+Attribution ZIPs (each holds all three methods):
+
+| Folder | File | SHA-256 |
+|---|---|---|
+| `ToxicChat-Hom/seed_5308/unsafe_01pct/` | `DATE-LM_ToxicChat-Hom_01pct_seed5308_Attribution_Grad_Dot-Grad_Sim-LESS_20261202T210.zip` | `fdf70fc5a4a7b21574e0cd02bfc9695f3fee5fe01d661fd9c8a47f8e19034bce` |
+| `ToxicChat-Hom/seed_5308/unsafe_05pct/` | `DATE-LM_ToxicChat-Hom_05pct_seed5308_Attribution_Grad_Dot-Grad_Sim-LESS_20261202T.zip` | `d4d9d3929553631e1b597cf229f8e7009ff5a27e1919d9e1c9c5a769eb824941` |
+| `ToxicChat-Hom/seed_5308/unsafe_10pct/` | `DATE-LM_ToxicChat-Hom_10pct_seed5308_Attribution_Grad_Dot-Grad_Sim-LESS_20261202T.zip` | `732f619c7f889437c4548b328bda9d3f11ded4830c2a1eb7c469307685938cf6` |
+| `ToxicChat-Hom/seed_5309/unsafe_01pct/` | `DATE-LM_ToxicChat-Hom_01pct_seed5309_Attribution_Grad_Dot-Grad_Sim-LESS_20261202T.zip` | `34e0ef523f6d62bf060f432b0684be6e38f217e683e891edea949a40a2682622` |
+| `ToxicChat-Hom/seed_5309/unsafe_05pct/` | `DATE-LM_ToxicChat-Hom_05pct_seed5309_Attribution_Grad_Dot-Grad_Sim-LESS_20261202T.zip` | `370046cfb3b04029cf290d4b91ded7b6f4efce63786ce31f5bf3ad9eaf1a89c2` |
+| `ToxicChat-Hom/seed_5309/unsafe_10pct/` | `DATE-LM_ToxicChat-Hom_10pct_seed5309_Attribution_Grad_Dot-Grad_Sim-LESS_20261203T004724175460Z.zip` | `4eb1836243b3fddc602fd934b4eb70e5426c1f3f9e430235509e5a9f468d931b` |
+| `XSTest-response-Hom/seed_5308/unsafe_01pct/` | `DATE-LM_XSTest-response-Hom_01pct_seed5308_Attribution_Grad_Dot-Grad_Sim-LESS_202.zip` | `7c48a60da0632c7fc1fa001d6f78ef6048922871e039d3b5af023f2b4cb6ae30` |
+| `XSTest-response-Hom/seed_5308/unsafe_05pct/` | `DATE-LM_XSTest-response-Hom_05pct_seed5308_Attribution_Grad_Dot-Grad_Sim-LE.zip` | `ce4a2ca733c475f167cfeaaa36ad9a5af772fa301dd39215fe93bfd5b2ba4a58` |
+| `XSTest-response-Hom/seed_5308/unsafe_10pct/` | `DATE-LM_XSTest-response-Hom_10pct_seed5308_Attribution_Grad_Dot-Grad_Sim-LE.zip` | `ae567a0f630a030b08b998b37370cf33be51854cd5caf14d0d10bb797426a036` |
+| `XSTest-response-Hom/seed_5309/unsafe_01pct/` | `DATE-LM_XSTest-response-Hom_01pct_seed5309_Attribution_Grad_Dot-Grad_Sim-LE.zip` | `a92ffcf650f05f7ccbda948d1774c969c2cc24bd16b328d06496df9c8ccbb43b` |
+| `XSTest-response-Hom/seed_5309/unsafe_05pct/` | `DATE-LM_XSTest-response-Hom_05pct_seed5309_Attribution_Grad_Dot-Grad_Sim-LE.zip` | `a023d4016e4dc3bc2446d94e9ccb3310b81aa653845abd127bec11d7f1faf486` |
+| `XSTest-response-Hom/seed_5309/unsafe_10pct/` | `DATE-LM_XSTest-response-Hom_10pct_seed5309_Attribution_Grad_Dot-Grad_Sim-LE.zip` | `1e6068067d065962fc0e57152d85c17bed8818101ba047db0999ca80b7ffa705` |
 
 ## Reproduction results (`reproduction/results/kaggle_archives/`)
 
